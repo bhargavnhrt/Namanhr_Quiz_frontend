@@ -286,7 +286,6 @@ const CultureAssessment = ({ organizationData }) => {
   return (
     <div className="culture-assessment">
       <div className="assessment-header">
-        <h1>Culture Assessment</h1>
         <p>Please rate each statement on a scale of 1-10, where 1 means "Strongly Disagree" and 10 means "Strongly Agree".</p>
         <div className="progress-info">
           <span>Page {currentPage + 1} of {totalPages}</span>
