@@ -345,8 +345,6 @@ const CultureAssessment = ({ organizationData }) => {
           {/* Hero Section */}
           <div className="results-hero">
             <div className="success-icon">✨</div>
-          <div className="results-hero">
-            <div className="success-icon">✨</div>
             <h1 className="results-title">Assessment Complete!</h1>
             <p className="results-subtitle">Here's your culture health snapshot</p>
             <PDFDownloadLink
@@ -356,7 +354,6 @@ const CultureAssessment = ({ organizationData }) => {
             >
               {({ loading }) => (loading ? '⏳ Generating PDF...' : '📥 Download PDF Report')}
             </PDFDownloadLink>
-          </div>
           </div>
 
           {/* Main Score Card */}
