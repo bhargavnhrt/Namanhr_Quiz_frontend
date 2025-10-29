@@ -6,11 +6,8 @@ const OrganizationSetup = ({ onComplete }) => {
     organizationName: '',
     industry: '',
     companySize: '',
-    role: '',
-    maturityStage: ''
+    role: ''
   });
-  const [maturityStages, setMaturityStages] = useState([]);
-  const [loading, setLoading] = useState(true);
 
   const companySizes = [
     'Up to 100',
@@ -206,38 +203,8 @@ const OrganizationSetup = ({ onComplete }) => {
             </select>
           </div>
 
-          <div className="form-group">
-            <label htmlFor="maturityStage" className="required">
-              Our organization could be best described as:
-            </label>
-            <div className="maturity-options">
-              {maturityStages.map(stage => (
-                <div
-                  key={stage.code}
-                  className={`maturity-option ${formData.maturityStage === stage.code ? 'selected' : ''}`}
-                  onClick={() => handleInputChange('maturityStage', stage.code)}
-                  title={stage.description}
-                >
-                  <div className="option-header">
-                    <input
-                      type="radio"
-                      name="maturityStage"
-                      value={stage.code}
-                      checked={formData.maturityStage === stage.code}
-                      onChange={() => handleInputChange('maturityStage', stage.code)}
-                      className="radio-input"
-                    />
-                    <span className="option-label">{stage.label}</span>
-                    <span className="hover-tooltip">{stage.description}</span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
           <button
             type="submit"
-            disabled={!formData.maturityStage}
             className="submit-button"
           >
             Start Assessment
