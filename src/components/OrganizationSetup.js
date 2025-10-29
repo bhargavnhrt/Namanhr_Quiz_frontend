@@ -149,6 +149,7 @@ const OrganizationSetup = ({ onComplete }) => {
                   key={stage.code}
                   className={`maturity-option ${formData.maturityStage === stage.code ? 'selected' : ''}`}
                   onClick={() => handleInputChange('maturityStage', stage.code)}
+                  title={stage.description}
                 >
                   <div className="option-header">
                     <input
@@ -160,8 +161,8 @@ const OrganizationSetup = ({ onComplete }) => {
                       className="radio-input"
                     />
                     <span className="option-label">{stage.label}</span>
+                    <span className="hover-tooltip">{stage.description}</span>
                   </div>
-                  <p className="option-description">{stage.description}</p>
                 </div>
               ))}
             </div>
