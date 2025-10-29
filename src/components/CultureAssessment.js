@@ -21,6 +21,18 @@ const CultureAssessment = ({ organizationData }) => {
   const questionsPerPage = 2;
   const totalPages = Math.ceil(questions.length / questionsPerPage); // Pages for culture questions only
   
+  // Helper function to normalize API URL
+  const getApiUrl = () => {
+    let url = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+    // Remove trailing slashes
+    url = url.replace(/\/+$/, '');
+    // If URL ends with /api, remove it (we'll add it back)
+    if (url.endsWith('/api')) {
+      url = url.slice(0, -4);
+    }
+    return url;
+  };
+  
   useEffect(() => {
     fetchQuestions();
     fetchMaturityStages();
@@ -28,7 +40,7 @@ const CultureAssessment = ({ organizationData }) => {
 
   const fetchMaturityStages = async () => {
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+      const apiUrl = getApiUrl();
       const response = await fetch(`${apiUrl}/api/maturity-stages`);
       const data = await response.json();
       
@@ -76,7 +88,7 @@ const CultureAssessment = ({ organizationData }) => {
 
   const fetchQuestions = async () => {
     try {
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+      const apiUrl = getApiUrl();
       const response = await fetch(`${apiUrl}/api/culture/questions`);
       const data = await response.json();
       
@@ -144,7 +156,7 @@ const CultureAssessment = ({ organizationData }) => {
         };
       });
 
-      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+      const apiUrl = getApiUrl();
       const response = await fetch(`${apiUrl}/api/culture/results`, {
         method: 'POST',
         headers: {
