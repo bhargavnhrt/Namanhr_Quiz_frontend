@@ -9,7 +9,6 @@ import Footer from './components/Footer';
 import Admin from './components/Admin';
 import CultureAssessmentPage from './CultureAssessmentPage';
 import './App.css';
-import './styles.css';
 
 function HomePage() {
   return (
