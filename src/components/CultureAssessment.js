@@ -156,126 +156,102 @@ const CultureAssessment = ({ organizationData }) => {
     
     return (
       <div className="culture-assessment">
-        <div className="assessment-header">
-          <h1>Culture Assessment Complete!</h1>
-          <p>Thank you for completing the culture assessment.</p>
-        </div>
-        
         <div className="results-container">
-          <div className="overall-score">
-            <h2>Your Culture Health Index (CHI)</h2>
-            <div className="score-circle" style={{ background: `linear-gradient(135deg, ${cultureHealth.color}, ${cultureHealth.color}dd)` }}>
-              <span className="score-value">{Math.round(result.cultureIndex)}</span>
-              <span className="score-label">%</span>
+          {/* Hero Section */}
+          <div className="results-hero">
+            <div className="success-icon">✨</div>
+            <h1 className="results-title">Assessment Complete!</h1>
+            <p className="results-subtitle">Here's your culture health snapshot</p>
+          </div>
+
+          {/* Main Score Card */}
+          <div className="score-card">
+            <div className="score-circle-modern" style={{ 
+              background: `linear-gradient(135deg, ${cultureHealth.color}, ${cultureHealth.color}dd)`,
+              boxShadow: `0 8px 32px ${cultureHealth.color}40`
+            }}>
+              <span className="score-value-modern">{Math.round(result.cultureIndex)}</span>
+              <span className="score-label-modern">%</span>
             </div>
-            <div className="culture-health-label" style={{ color: cultureHealth.color }}>
-              <h3>{cultureHealth.label}</h3>
-              <p>{cultureHealth.interpretation}</p>
+            <div className="culture-health-modern" style={{ color: cultureHealth.color }}>
+              <h2 className="health-label">{cultureHealth.label}</h2>
+              <p className="health-interpretation">{cultureHealth.interpretation}</p>
             </div>
           </div>
 
-          <div className="strengths-insights">
-            <div className="strength-item">
-              <div className="strength-icon">💪</div>
-              <div className="strength-content">
-                <h4>Top Strength</h4>
-                <p><strong>{result.topStrength.orientation}</strong> ({Math.round(result.topStrength.score)}%)</p>
+          {/* Key Insights */}
+          <div className="insights-grid">
+            <div className="insight-card strength-card">
+              <div className="insight-icon strength-icon">💪</div>
+              <div className="insight-content">
+                <span className="insight-label">Top Strength</span>
+                <h3 className="insight-title">{result.topStrength.orientation}</h3>
+                <div className="insight-score">{Math.round(result.topStrength.score)}%</div>
               </div>
             </div>
-            <div className="improvement-item">
-              <div className="improvement-icon">🎯</div>
-              <div className="improvement-content">
-                <h4>Key Area to Strengthen</h4>
-                <p><strong>{result.keyImprovement.orientation}</strong> ({Math.round(result.keyImprovement.score)}%)</p>
+            <div className="insight-card improvement-card">
+              <div className="insight-icon improvement-icon">🎯</div>
+              <div className="insight-content">
+                <span className="insight-label">Key Opportunity</span>
+                <h3 className="insight-title">{result.keyImprovement.orientation}</h3>
+                <div className="insight-score">{Math.round(result.keyImprovement.score)}%</div>
               </div>
             </div>
           </div>
 
-          <div className="interpretation-section">
-            <h3>Assessment Interpretation</h3>
-            <p className="interpretation-text">{interpretation}</p>
+          {/* Interpretation */}
+          <div className="interpretation-card">
+            <h3 className="section-title">What This Means</h3>
+            <p className="interpretation-text-modern">{interpretation}</p>
           </div>
 
-          <div className="radar-chart-section">
-            <h3>Culture Orientation Radar</h3>
-            <div className="radar-container">
+          {/* Radar Chart */}
+          <div className="radar-section-modern">
+            <h3 className="section-title">Culture Orientation Breakdown</h3>
+            <div className="radar-container-modern">
               <ResponsiveContainer width="100%" height={400}>
                 <RadarChart data={Object.entries(result.scores).map(([orientation, score]) => ({
                   orientation,
                   score: Math.round(score),
                   fullMark: 100
                 }))}>
-                  <PolarGrid />
-                  <PolarAngleAxis dataKey="orientation" />
-                  <PolarRadiusAxis angle={90} domain={[0, 100]} />
+                  <PolarGrid stroke="#e9d5ff" />
+                  <PolarAngleAxis 
+                    dataKey="orientation" 
+                    tick={{ fill: '#6b7280', fontSize: 12, fontWeight: 600 }}
+                  />
+                  <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} />
                   <Radar
                     name="Culture Score"
                     dataKey="score"
-                    stroke="#3b82f6"
-                    fill="#3b82f6"
-                    fillOpacity={0.3}
-                    strokeWidth={2}
+                    stroke="#9C4DF4"
+                    fill="#9C4DF4"
+                    fillOpacity={0.4}
+                    strokeWidth={3}
                   />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
           </div>
           
-          <div className="orientation-scores">
-            <h3>Orientation Scores</h3>
-            <div className="scores-grid">
+          {/* Orientation Scores */}
+          <div className="orientations-section">
+            <h3 className="section-title">Detailed Scores</h3>
+            <div className="orientations-grid">
               {Object.entries(result.scores).map(([orientation, score]) => (
-                <div key={orientation} className="score-item">
-                  <div className="orientation-name">{orientation}</div>
-                  <div className="orientation-score">{Math.round(score)}%</div>
-                  <div className="score-bar">
+                <div key={orientation} className="orientation-card">
+                  <div className="orientation-header">
+                    <span className="orientation-name-modern">{orientation}</span>
+                    <span className="orientation-score-modern">{Math.round(score)}%</span>
+                  </div>
+                  <div className="orientation-bar-container">
                     <div 
-                      className="score-fill" 
+                      className="orientation-bar-fill" 
                       style={{ width: `${score}%` }}
                     ></div>
                   </div>
                 </div>
               ))}
-            </div>
-          </div>
-          
-          <div className="organization-type">
-            <p><strong>Organization Type:</strong> {result.organizationType}</p>
-          </div>
-          
-          <div className="culture-health-table">
-            <h3>Culture Health Index Reference</h3>
-            <div className="health-table">
-              <div className="table-header">
-                <span>Score Range</span>
-                <span>Label</span>
-                <span>Interpretation</span>
-              </div>
-              <div className="table-row" style={{ backgroundColor: Math.round(result.cultureIndex) >= 85 ? '#f0fdf4' : '#fafafa' }}>
-                <span className="score-range">85–100</span>
-                <span className="label thriving">Thriving</span>
-                <span className="interpretation">Culture strongly supports strategy and results.</span>
-              </div>
-              <div className="table-row" style={{ backgroundColor: Math.round(result.cultureIndex) >= 70 && Math.round(result.cultureIndex) < 85 ? '#eff6ff' : '#fafafa' }}>
-                <span className="score-range">70–84</span>
-                <span className="label healthy">Healthy</span>
-                <span className="interpretation">Solid base, some areas to strengthen.</span>
-              </div>
-              <div className="table-row" style={{ backgroundColor: Math.round(result.cultureIndex) >= 55 && Math.round(result.cultureIndex) < 70 ? '#fffbeb' : '#fafafa' }}>
-                <span className="score-range">55–69</span>
-                <span className="label emerging">Emerging</span>
-                <span className="interpretation">Mixed culture signals; alignment needed.</span>
-              </div>
-              <div className="table-row" style={{ backgroundColor: Math.round(result.cultureIndex) >= 40 && Math.round(result.cultureIndex) < 55 ? '#fef2f2' : '#fafafa' }}>
-                <span className="score-range">40–54</span>
-                <span className="label at-risk">At-Risk</span>
-                <span className="interpretation">Weak alignment; culture may hinder performance.</span>
-              </div>
-              <div className="table-row" style={{ backgroundColor: Math.round(result.cultureIndex) < 40 ? '#fef2f2' : '#fafafa' }}>
-                <span className="score-range">&lt;40</span>
-                <span className="label misaligned">Misaligned</span>
-                <span className="interpretation">Cultural breakdown; urgent attention required.</span>
-              </div>
             </div>
           </div>
         </div>
