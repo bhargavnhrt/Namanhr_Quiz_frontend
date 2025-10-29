@@ -612,52 +612,40 @@ const CultureAssessment = ({ organizationData }) => {
 
       {/* Culture Questions (Pages 1+) */}
       {currentPage > 0 && (
-        <>
-          {currentPage === 1 && (
-            <div className="assessment-intro">
-              <h2 className="intro-heading">Let's Assess Your Culture</h2>
-              <p className="intro-text">
-                Help us understand your organization's culture by rating each statement. 
-                Your honest responses will provide valuable insights into your workplace dynamics and opportunities for growth.
-              </p>
-            </div>
-          )}
-
-          <div className="questions-container">
-            {getCurrentQuestions().map((question) => (
-              <div key={question.id} className="question-card">
-                <div className="question-header">
-                  <h3>Question {question.id}</h3>
+        <div className="questions-container">
+          {getCurrentQuestions().map((question) => (
+            <div key={question.id} className="question-card">
+              <div className="question-header">
+                <h3>Question {question.id}</h3>
+              </div>
+              
+              <p className="question-text">{question.text}</p>
+              
+              <div className="rating-container">
+                <div className="rating-labels">
+                  <span>Strongly Disagree</span>
+                  <span>Strongly Agree</span>
                 </div>
                 
-                <p className="question-text">{question.text}</p>
-                
-                <div className="rating-container">
-                  <div className="rating-labels">
-                    <span>Strongly Disagree</span>
-                    <span>Strongly Agree</span>
-                  </div>
-                  
-                  <div className="rating-slider-container">
-                    <input
-                      type="range"
-                      min="1"
-                      max="10"
-                      value={responses[question.id] || 5}
-                      onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
-                      className="rating-slider"
-                    />
-                    <div className="slider-labels">
-                      <span>1</span>
-                      <span className="slider-value">{responses[question.id] || 5}</span>
-                      <span>10</span>
-                    </div>
+                <div className="rating-slider-container">
+                  <input
+                    type="range"
+                    min="1"
+                    max="10"
+                    value={responses[question.id] || 5}
+                    onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
+                    className="rating-slider"
+                  />
+                  <div className="slider-labels">
+                    <span>1</span>
+                    <span className="slider-value">{responses[question.id] || 5}</span>
+                    <span>10</span>
                   </div>
                 </div>
               </div>
-            ))}
-          </div>
-        </>
+            </div>
+          ))}
+        </div>
       )}
 
       <div className="navigation">
