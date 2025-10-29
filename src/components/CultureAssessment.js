@@ -344,7 +344,7 @@ const CultureAssessment = ({ organizationData }) => {
         <div className="results-container" id="results-container">
           {/* Hero Section */}
           <div className="results-hero">
-            <div className="success-icon">✨</div>
+            <div className="success-icon">✓</div>
             <h1 className="results-title">Assessment Complete!</h1>
             <p className="results-subtitle">Here's your culture health snapshot</p>
             <PDFDownloadLink
@@ -352,7 +352,7 @@ const CultureAssessment = ({ organizationData }) => {
               fileName={`Culture_Health_Report_${result.organizationName ? result.organizationName.replace(/\s+/g, '_') : 'CultureAssessment'}_${new Date().toISOString().split('T')[0]}.pdf`}
               className="download-pdf-btn"
             >
-              {({ loading }) => (loading ? '⏳ Generating PDF...' : '📥 Download PDF Report')}
+              {({ loading }) => (loading ? 'Generating PDF...' : 'Download PDF Report')}
             </PDFDownloadLink>
           </div>
 
@@ -374,7 +374,7 @@ const CultureAssessment = ({ organizationData }) => {
           {/* Key Insights */}
           <div className="insights-grid">
             <div className="insight-card strength-card">
-              <div className="insight-icon strength-icon">💪</div>
+              <div className="insight-icon strength-icon">1</div>
               <div className="insight-content">
                 <span className="insight-label">Top Strength</span>
                 <h3 className="insight-title">{result.topStrength.orientation}</h3>
@@ -382,7 +382,7 @@ const CultureAssessment = ({ organizationData }) => {
               </div>
             </div>
             <div className="insight-card improvement-card">
-              <div className="insight-icon improvement-icon">🎯</div>
+              <div className="insight-icon improvement-icon">2</div>
               <div className="insight-content">
                 <span className="insight-label">Key Opportunity</span>
                 <h3 className="insight-title">{result.keyImprovement.orientation}</h3>
@@ -522,16 +522,16 @@ const CultureAssessment = ({ organizationData }) => {
               
               <div className="smiley-rating-container">
                 {[
-                  { value: 1, emoji: '😞' },
-                  { value: 2, emoji: '😐' },
-                  { value: 3, emoji: '🙂' },
-                  { value: 4, emoji: '😊' },
-                  { value: 5, emoji: '😄' },
-                  { value: 6, emoji: '😁' },
-                  { value: 7, emoji: '😃' },
-                  { value: 8, emoji: '🤩' },
-                  { value: 9, emoji: '🥳' },
-                  { value: 10, emoji: '🤗' }
+                  { value: 1 },
+                  { value: 2 },
+                  { value: 3 },
+                  { value: 4 },
+                  { value: 5 },
+                  { value: 6 },
+                  { value: 7 },
+                  { value: 8 },
+                  { value: 9 },
+                  { value: 10 }
                 ].map((item) => (
                   <button
                     key={item.value}
@@ -539,7 +539,6 @@ const CultureAssessment = ({ organizationData }) => {
                     className={`smiley-button ${responses[question.id] === item.value ? 'selected' : ''}`}
                     onClick={() => handleScoreChange(question.id, item.value)}
                   >
-                    <span className="smiley-emoji">{item.emoji}</span>
                     <span className="smiley-value">{item.value}</span>
                   </button>
                 ))}
