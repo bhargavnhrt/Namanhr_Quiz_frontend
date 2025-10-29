@@ -600,8 +600,7 @@ const CultureAssessment = ({ organizationData }) => {
                         onChange={() => handleMaturityStageChange(stage.code)}
                         className="radio-input"
                       />
-                      <span className="option-label">{stage.label}</span>
-                      <span className="hover-tooltip">{stage.description}</span>
+                      <span className="option-label">{stage.description}</span>
                     </div>
                   </div>
                 ))}
