@@ -316,6 +316,10 @@ const CultureAssessment = ({ organizationData }) => {
               </div>
               
               <div className="rating-slider-container">
+                <div 
+                  className="slider-fill" 
+                  style={{ width: `${((responses[question.id] - 1) / 9) * 100}%` }}
+                ></div>
                 <input
                   type="range"
                   min="1"
