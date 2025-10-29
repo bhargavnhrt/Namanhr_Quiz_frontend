@@ -94,7 +94,6 @@ const Hero = () => {
         {showOrganizationSetup && (
           <div className="assessment-section">
             <div className="assessment-header">
-              <h2>Organization Setup</h2>
               <button onClick={handleBackToHome} className="close-btn">×</button>
             </div>
             <div className="assessment-content">

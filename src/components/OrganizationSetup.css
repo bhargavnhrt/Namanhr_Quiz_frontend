@@ -106,6 +106,43 @@
   color: #9ca3af;
 }
 
+/* Modern dropdown options styling */
+.form-select option {
+  padding: 12px 20px;
+  background: white;
+  color: #111827;
+  font-size: 1rem;
+}
+
+.form-select option:hover {
+  background: linear-gradient(135deg, rgba(249, 249, 255, 0.9) 0%, rgba(243, 244, 255, 0.9) 100%);
+  color: var(--color-primary);
+}
+
+.form-select option:checked {
+  background: linear-gradient(135deg, rgba(156, 77, 244, 0.1) 0%, rgba(61, 156, 156, 0.1) 100%);
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+/* Webkit browsers (Chrome, Safari, Edge) */
+.form-select option:checked,
+.form-select option:hover {
+  background: linear-gradient(135deg, rgba(156, 77, 244, 0.1) 0%, rgba(61, 156, 156, 0.1) 100%);
+}
+
+/* Firefox */
+@-moz-document url-prefix() {
+  .form-select option {
+    padding: 12px 20px;
+  }
+  
+  .form-select option:checked {
+    background-color: rgba(156, 77, 244, 0.1);
+    color: var(--color-primary);
+  }
+}
+
 /* Maturity Options */
 .maturity-options {
   display: grid;
