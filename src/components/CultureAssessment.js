@@ -26,12 +26,6 @@ const CultureAssessment = ({ organizationData }) => {
       
       if (data.success) {
         setQuestions(data.data);
-        // Initialize all questions with default value of 5
-        const defaultResponses = {};
-        data.data.forEach(question => {
-          defaultResponses[question.id] = 5;
-        });
-        setResponses(defaultResponses);
       } else {
         console.error('Failed to fetch questions:', data.message);
       }
@@ -311,7 +305,6 @@ const CultureAssessment = ({ organizationData }) => {
               <div className="rating-container">
               <div className="rating-labels">
                 <span>Strongly Disagree</span>
-                <span className="rating-value">{responses[question.id]}</span>
                 <span>Strongly Agree</span>
               </div>
               
