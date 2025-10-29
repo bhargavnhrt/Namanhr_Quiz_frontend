@@ -298,10 +298,6 @@ const CultureAssessment = ({ organizationData }) => {
           <div key={question.id} className="question-card">
             <div className="question-header">
               <h3>Question {question.id}</h3>
-              <div className="question-meta">
-                <span className="orientation">{question.orientation}</span>
-                <span className="subtheme">{question.subtheme}</span>
-              </div>
             </div>
             
             <p className="question-text">{question.text}</p>

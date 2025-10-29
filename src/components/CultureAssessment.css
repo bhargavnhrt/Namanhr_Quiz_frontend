@@ -144,11 +144,7 @@
 }
 
 .question-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
   margin-bottom: 16px;
-  gap: 12px;
 }
 
 .question-header h3 {
@@ -158,32 +154,6 @@
   font-weight: 600;
   letter-spacing: 0.025em;
   text-transform: uppercase;
-}
-
-.question-meta {
-  display: flex;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.orientation {
-  background: #f3f4f6;
-  color: #6b7280;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.025em;
-}
-
-.subtheme {
-  background: #f3f4f6;
-  color: #6b7280;
-  padding: 4px 8px;
-  border-radius: 6px;
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.025em;
 }
 
 .question-text {
