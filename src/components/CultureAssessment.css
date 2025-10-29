@@ -315,22 +315,17 @@
   transform: scaleX(1);
 }
 
-.smiley-emoji {
-  font-size: 28px;
-  line-height: 1;
-  transition: transform 0.2s ease;
-}
-
-.smiley-button:hover .smiley-emoji,
-.smiley-button.selected .smiley-emoji {
-  transform: scale(1.2);
-}
-
 .smiley-value {
-  font-size: 0.75rem;
+  font-size: 1.5rem;
   font-weight: 700;
   color: var(--color-primary);
   letter-spacing: 0.05em;
+  transition: transform 0.2s ease;
+}
+
+.smiley-button:hover .smiley-value,
+.smiley-button.selected .smiley-value {
+  transform: scale(1.2);
 }
 
 /* Navigation */
@@ -1365,12 +1360,8 @@
     padding: 10px 6px;
   }
   
-  .smiley-emoji {
-    font-size: 24px;
-  }
-  
   .smiley-value {
-    font-size: 0.6875rem;
+    font-size: 1.125rem;
   }
 }
 
@@ -1421,12 +1412,8 @@
     padding: 8px 4px;
   }
   
-  .smiley-emoji {
-    font-size: 20px;
-  }
-  
   .smiley-value {
-    font-size: 0.625rem;
+    font-size: 1.25rem;
   }
   
   .results-container {
