@@ -5,10 +5,21 @@ const OrganizationSetup = ({ onComplete }) => {
   const [formData, setFormData] = useState({
     organizationName: '',
     industry: '',
+    companySize: '',
     maturityStage: ''
   });
   const [maturityStages, setMaturityStages] = useState([]);
   const [loading, setLoading] = useState(true);
+
+  const companySizes = [
+    'Up to 100',
+    '100 to 500',
+    '500 to 5,000',
+    '5,000 to 10,000',
+    '10,000 to 25,000',
+    '25,000 to 1,00,000',
+    '1,00,000 and above'
+  ];
 
   const industries = [
     'Agriculture, Forestry & Fishing',
@@ -151,6 +162,21 @@ const OrganizationSetup = ({ onComplete }) => {
               <option value="">Select your industry</option>
               {industries.map(industry => (
                 <option key={industry} value={industry}>{industry}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="companySize">Company Size</label>
+            <select
+              id="companySize"
+              value={formData.companySize}
+              onChange={(e) => handleInputChange('companySize', e.target.value)}
+              className="form-select"
+            >
+              <option value="">Select company size</option>
+              {companySizes.map(size => (
+                <option key={size} value={size}>{size}</option>
               ))}
             </select>
           </div>
