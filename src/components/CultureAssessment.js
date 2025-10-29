@@ -172,7 +172,10 @@ const CultureAssessment = ({ organizationData }) => {
     }
   };
 
-  const getCultureHealthLabel = (score) => {
+  // Helper function to format orientation name with "orientation" suffix
+  const formatOrientationName = (orientation) => {
+    return `${orientation} orientation`;
+  };
     if (score >= 85) return { label: 'Thriving', interpretation: 'Culture strongly supports strategy and results.', color: '#10b981' };
     if (score >= 70) return { label: 'Healthy', interpretation: 'Solid base, some areas to strengthen.', color: '#3b82f6' };
     if (score >= 55) return { label: 'Emerging', interpretation: 'Mixed culture signals; alignment needed.', color: '#f59e0b' };
@@ -181,8 +184,8 @@ const CultureAssessment = ({ organizationData }) => {
   };
 
   const generateInterpretation = (cultureHealth, topStrength, keyImprovement, organizationType) => {
-    const strengthText = `${topStrength.orientation} (${Math.round(topStrength.score)}%)`;
-    const improvementText = `${keyImprovement.orientation} (${Math.round(keyImprovement.score)}%)`;
+    const strengthText = `${formatOrientationName(topStrength.orientation)} (${Math.round(topStrength.score)}%)`;
+    const improvementText = `${formatOrientationName(keyImprovement.orientation)} (${Math.round(keyImprovement.score)}%)`;
     
     const interpretations = {
       'Thriving': `Your organization demonstrates exceptional ${strengthText} capabilities, positioning you well for sustained success. Focus on maintaining this momentum while addressing ${improvementText} to achieve even greater organizational excellence.`,
@@ -343,12 +346,12 @@ const CultureAssessment = ({ organizationData }) => {
           <View style={styles.insightsSection}>
             <View style={styles.insightCard}>
               <Text style={styles.insightLabel}>Top Strength</Text>
-              <Text style={styles.insightTitle}>{result.topStrength.orientation}</Text>
+              <Text style={styles.insightTitle}>{formatOrientationName(result.topStrength.orientation)}</Text>
               <Text style={styles.insightScore}>{Math.round(result.topStrength.score)}%</Text>
             </View>
             <View style={styles.insightCard}>
               <Text style={styles.insightLabel}>Key Opportunity</Text>
-              <Text style={styles.insightTitle}>{result.keyImprovement.orientation}</Text>
+              <Text style={styles.insightTitle}>{formatOrientationName(result.keyImprovement.orientation)}</Text>
               <Text style={styles.insightScore}>{Math.round(result.keyImprovement.score)}%</Text>
             </View>
           </View>
@@ -362,7 +365,7 @@ const CultureAssessment = ({ organizationData }) => {
             <Text style={styles.sectionTitle}>Detailed Scores</Text>
             {Object.entries(result.scores).map(([orientation, score]) => (
               <View key={orientation} style={styles.scoreRow}>
-                <Text style={styles.scoreLabel}>{orientation}</Text>
+                <Text style={styles.scoreLabel}>{formatOrientationName(orientation)}</Text>
                 <Text style={styles.scoreValue}>{Math.round(score)}%</Text>
               </View>
             ))}
@@ -454,7 +457,7 @@ const CultureAssessment = ({ organizationData }) => {
               <div className="insight-icon strength-icon">1</div>
               <div className="insight-content">
                 <span className="insight-label">Top Strength</span>
-                <h3 className="insight-title">{result.topStrength.orientation}</h3>
+                <h3 className="insight-title">{formatOrientationName(result.topStrength.orientation)}</h3>
                 <div className="insight-score">{Math.round(result.topStrength.score)}%</div>
               </div>
             </div>
@@ -462,7 +465,7 @@ const CultureAssessment = ({ organizationData }) => {
               <div className="insight-icon improvement-icon">2</div>
               <div className="insight-content">
                 <span className="insight-label">Key Opportunity</span>
-                <h3 className="insight-title">{result.keyImprovement.orientation}</h3>
+                <h3 className="insight-title">{formatOrientationName(result.keyImprovement.orientation)}</h3>
                 <div className="insight-score">{Math.round(result.keyImprovement.score)}%</div>
               </div>
             </div>
@@ -480,7 +483,7 @@ const CultureAssessment = ({ organizationData }) => {
             <div className="radar-container-modern">
               <ResponsiveRadar
                 data={Object.entries(result.scores).map(([orientation, score]) => ({
-                  orientation,
+                  orientation: formatOrientationName(orientation),
                   score: Math.round(score),
                   fullMark: 100
                 }))}
@@ -543,7 +546,7 @@ const CultureAssessment = ({ organizationData }) => {
                 const normalizedScore = score / 100; // Gauge expects 0-1 range
                 return (
                   <div key={orientation} className="speedometer-card">
-                    <h4 className="speedometer-title">{orientation}</h4>
+                    <h4 className="speedometer-title">{formatOrientationName(orientation)}</h4>
                     <div className="speedometer-container">
                       <GaugeChart
                         id={`gauge-${orientation}`}
