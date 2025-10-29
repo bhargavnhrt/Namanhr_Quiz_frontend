@@ -11,9 +11,12 @@
     "eject": "react-scripts eject"
   },
   "dependencies": {
+    "@nivo/core": "^0.99.0",
+    "@nivo/radar": "^0.99.0",
     "axios": "^1.12.2",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
+    "react-gauge-chart": "^0.5.1",
     "react-router-dom": "^7.9.4",
     "react-scripts": "5.0.1",
     "recharts": "^3.3.0"

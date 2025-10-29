@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
+import { ResponsiveRadar } from '@nivo/radar';
+import GaugeChart from 'react-gauge-chart';
 import './CultureAssessment.css';
 
 const CultureAssessment = ({ organizationData }) => {
@@ -209,49 +210,92 @@ const CultureAssessment = ({ organizationData }) => {
           <div className="radar-section-modern">
             <h3 className="section-title">Culture Orientation Breakdown</h3>
             <div className="radar-container-modern">
-              <ResponsiveContainer width="100%" height={400}>
-                <RadarChart data={Object.entries(result.scores).map(([orientation, score]) => ({
+              <ResponsiveRadar
+                data={Object.entries(result.scores).map(([orientation, score]) => ({
                   orientation,
                   score: Math.round(score),
                   fullMark: 100
-                }))}>
-                  <PolarGrid stroke="#e9d5ff" />
-                  <PolarAngleAxis 
-                    dataKey="orientation" 
-                    tick={{ fill: '#6b7280', fontSize: 12, fontWeight: 600 }}
-                  />
-                  <PolarRadiusAxis angle={90} domain={[0, 100]} tick={false} />
-                  <Radar
-                    name="Culture Score"
-                    dataKey="score"
-                    stroke="#9C4DF4"
-                    fill="#9C4DF4"
-                    fillOpacity={0.4}
-                    strokeWidth={3}
-                  />
-                </RadarChart>
-              </ResponsiveContainer>
+                }))}
+                keys={['score']}
+                indexBy="orientation"
+                maxValue={100}
+                margin={{ top: 70, right: 80, bottom: 40, left: 80 }}
+                curve="linearClosed"
+                borderWidth={3}
+                borderColor={{ from: 'color', modifiers: [['darker', 1]] }}
+                gridLevels={5}
+                gridShape="circular"
+                gridLabelOffset={20}
+                enableDots={true}
+                dotSize={8}
+                dotColor={{ from: 'color' }}
+                dotBorderWidth={2}
+                dotBorderColor={{ from: 'color', modifiers: [['darker', 0.3]] }}
+                colors={['#9C4DF4']}
+                fillOpacity={0.4}
+                blendMode="normal"
+                animate={true}
+                motionConfig="gentle"
+                theme={{
+                  axis: {
+                    domain: {
+                      line: {
+                        stroke: '#e9d5ff',
+                        strokeWidth: 1
+                      }
+                    },
+                    ticks: {
+                      line: {
+                        stroke: '#9ca3af',
+                        strokeWidth: 1
+                      },
+                      text: {
+                        fill: '#6b7280',
+                        fontSize: 12,
+                        fontWeight: 600
+                      }
+                    }
+                  },
+                  grid: {
+                    line: {
+                      stroke: '#e9d5ff',
+                      strokeWidth: 1
+                    }
+                  }
+                }}
+              />
             </div>
           </div>
           
-          {/* Orientation Scores */}
+          {/* Orientation Scores with Speedometers */}
           <div className="orientations-section">
             <h3 className="section-title">Detailed Scores</h3>
-            <div className="orientations-grid">
-              {Object.entries(result.scores).map(([orientation, score]) => (
-                <div key={orientation} className="orientation-card">
-                  <div className="orientation-header">
-                    <span className="orientation-name-modern">{orientation}</span>
-                    <span className="orientation-score-modern">{Math.round(score)}%</span>
+            <div className="speedometers-grid">
+              {Object.entries(result.scores).map(([orientation, score]) => {
+                const normalizedScore = score / 100; // Gauge expects 0-1 range
+                return (
+                  <div key={orientation} className="speedometer-card">
+                    <h4 className="speedometer-title">{orientation}</h4>
+                    <div className="speedometer-container">
+                      <GaugeChart
+                        id={`gauge-${orientation}`}
+                        percent={normalizedScore}
+                        arcPadding={0.02}
+                        arcWidth={0.3}
+                        cornerRadius={3}
+                        colors={['#ef4444', '#f59e0b', '#10b981']}
+                        needleColor="#6b7280"
+                        needleBaseColor="#6b7280"
+                        textColor="#111827"
+                        hideText={false}
+                        animate={true}
+                        animationDuration={2000}
+                        formatTextValue={(value) => `${Math.round(score)}%`}
+                      />
+                    </div>
                   </div>
-                  <div className="orientation-bar-container">
-                    <div 
-                      className="orientation-bar-fill" 
-                      style={{ width: `${score}%` }}
-                    ></div>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         </div>
