@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import Header from '../components/Header';
-import Footer from '../components/Footer';
-import CultureAssessment from '../components/CultureAssessment';
-import OrganizationSetup from '../components/OrganizationSetup';
+import Header from './components/Header';
+import Footer from './components/Footer';
+import CultureAssessment from './components/CultureAssessment';
+import OrganizationSetup from './components/OrganizationSetup';
 
 const CultureAssessmentPage = () => {
   const [organizationData, setOrganizationData] = useState(null);
