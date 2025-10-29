@@ -1,13 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
+import { Link } from 'react-router-dom';
 import './Hero.css';
-import CultureForm from './CultureForm';
 
 const Hero = () => {
-  const [showForm, setShowForm] = useState(false);
-
-  const toggleForm = () => {
-    setShowForm(!showForm);
-  };
 
   return (
     <section id="home" className="hero">
@@ -27,9 +22,9 @@ const Hero = () => {
               Map your organization's cultural strengths and blind spots in under 3 minutes
             </p>
             <div className="hero-buttons">
-              <button onClick={toggleForm} className="btn btn-primary">
-                {showForm ? 'Hide Assessment' : 'Start Assessment'}
-              </button>
+              <Link to="/culture-assessment" className="btn btn-primary">
+                Start Assessment
+              </Link>
               <a href="#about" className="btn btn-secondary">Learn More</a>
             </div>
           </div>
@@ -74,17 +69,6 @@ const Hero = () => {
             </div>
           </div>
         </div>
-        
-        {showForm && (
-          <div className="form-container">
-            <div className="form-header">
-              <h2>Culture Assessment</h2>
-              <p>Help us understand your organization's culture in just 3 minutes</p>
-              <button className="close-btn" onClick={() => setShowForm(false)}>×</button>
-            </div>
-            <CultureForm onClose={() => setShowForm(false)} />
-          </div>
-        )}
       </div>
     </section>
   );

@@ -7,7 +7,9 @@ import WhyCultureMatters from './components/WhyCultureMatters';
 import Brands from './components/Brands';
 import Footer from './components/Footer';
 import Admin from './components/Admin';
+import CultureAssessmentPage from './CultureAssessmentPage';
 import './App.css';
+import './styles.css';
 
 function HomePage() {
   return (
@@ -31,6 +33,7 @@ function App() {
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/admin" element={<Admin />} />
+          <Route path="/culture-assessment" element={<CultureAssessmentPage />} />
         </Routes>
       </div>
     </Router>

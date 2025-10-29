@@ -1,22 +1,23 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
-import './Header.css';
-import logo from '../Assets/Logo.png';
+import { Link } from 'react-router-dom';
 
 const Header = () => {
-  const navigate = useNavigate();
-
   return (
     <header className="header">
       <div className="container">
-        <div className="header-content">
-          <div className="logo" onClick={() => navigate('/')} style={{ cursor: 'pointer' }}>
-            <img src={logo} alt="Listen, Engage & Perform" className="logo-img" />
-            <div className="logo-text">
-              <h1>Listen, Engage & Perform</h1>
-            </div>
-          </div>
+        <div className="logo-container">
+          <Link to="/" className="logo-link">
+            <img src="/enculture-logo.png" alt="Enculture" className="logo" />
+            <h1 className="logo-text">
+              <span className="logo-enculture">Enculture</span>
+            </h1>
+          </Link>
         </div>
+        <nav className="nav-menu">
+          <Link to="/" className="nav-link">Home</Link>
+          <Link to="/culture-assessment" className="nav-link">Culture Assessment</Link>
+          <Link to="/admin" className="nav-link">Admin</Link>
+        </nav>
       </div>
     </header>
   );
