@@ -308,28 +308,36 @@ const CultureAssessment = ({ organizationData }) => {
             
             <p className="question-text">{question.text}</p>
             
-            <div className="rating-container">
+              <div className="rating-container">
               <div className="rating-labels">
                 <span>Strongly Disagree</span>
                 <span className="rating-value">{responses[question.id]}</span>
                 <span>Strongly Agree</span>
               </div>
               
-              <div className="rating-slider-container">
-                <input
-                  type="range"
-                  min="1"
-                  max="10"
-                  value={responses[question.id]}
-                  onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
-                  className="rating-slider"
-                  name={`question-${question.id}`}
-                />
-                <div className="slider-labels">
-                  <span>1</span>
-                  <span>5</span>
-                  <span>10</span>
-                </div>
+              <div className="smiley-rating-container">
+                {[
+                  { value: 1, emoji: '😞' },
+                  { value: 2, emoji: '😐' },
+                  { value: 3, emoji: '🙂' },
+                  { value: 4, emoji: '😊' },
+                  { value: 5, emoji: '😄' },
+                  { value: 6, emoji: '😁' },
+                  { value: 7, emoji: '😃' },
+                  { value: 8, emoji: '🤩' },
+                  { value: 9, emoji: '🥳' },
+                  { value: 10, emoji: '🤗' }
+                ].map((item) => (
+                  <button
+                    key={item.value}
+                    type="button"
+                    className={`smiley-button ${responses[question.id] === item.value ? 'selected' : ''}`}
+                    onClick={() => handleScoreChange(question.id, item.value)}
+                  >
+                    <span className="smiley-emoji">{item.emoji}</span>
+                    <span className="smiley-value">{item.value}</span>
+                  </button>
+                ))}
               </div>
             </div>
           </div>
