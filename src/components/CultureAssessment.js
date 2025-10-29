@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { ResponsiveRadar } from '@nivo/radar';
 import GaugeChart from 'react-gauge-chart';
+import jsPDF from 'jspdf';
+import html2canvas from 'html2canvas';
 import './CultureAssessment.css';
 
 const CultureAssessment = ({ organizationData }) => {
@@ -151,18 +153,90 @@ const CultureAssessment = ({ organizationData }) => {
     );
   }
 
+  const downloadPDF = async () => {
+    try {
+      const element = document.getElementById('results-container');
+      if (!element) return;
+
+      // Show loading state
+      const downloadBtn = document.querySelector('.download-pdf-btn');
+      if (downloadBtn) {
+        downloadBtn.disabled = true;
+        downloadBtn.textContent = 'Generating PDF...';
+      }
+
+      // Capture the element as canvas
+      const canvas = await html2canvas(element, {
+        scale: 2,
+        useCORS: true,
+        logging: false,
+        backgroundColor: '#ffffff',
+        windowWidth: element.scrollWidth,
+        windowHeight: element.scrollHeight
+      });
+
+      const imgData = canvas.toDataURL('image/png');
+      
+      // Calculate PDF dimensions
+      const imgWidth = 210; // A4 width in mm
+      const pageHeight = 297; // A4 height in mm
+      const imgHeight = (canvas.height * imgWidth) / canvas.width;
+      let heightLeft = imgHeight;
+
+      const pdf = new jsPDF('p', 'mm', 'a4');
+      let position = 0;
+
+      // Add first page
+      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+      heightLeft -= pageHeight;
+
+      // Add additional pages if content is longer than one page
+      while (heightLeft > 0) {
+        position = heightLeft - imgHeight;
+        pdf.addPage();
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+        heightLeft -= pageHeight;
+      }
+
+      // Generate filename with date
+      const date = new Date().toISOString().split('T')[0];
+      const orgName = (result && result.organizationName) ? result.organizationName : 'CultureAssessment';
+      const filename = `Culture_Health_Report_${orgName.replace(/\s+/g, '_')}_${date}.pdf`;
+
+      // Save PDF
+      pdf.save(filename);
+
+      // Reset button state
+      if (downloadBtn) {
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = '📥 Download PDF Report';
+      }
+    } catch (error) {
+      console.error('Error generating PDF:', error);
+      alert('Failed to generate PDF. Please try again.');
+      const downloadBtn = document.querySelector('.download-pdf-btn');
+      if (downloadBtn) {
+        downloadBtn.disabled = false;
+        downloadBtn.textContent = '📥 Download PDF Report';
+      }
+    }
+  };
+
   if (completed && result) {
     const cultureHealth = getCultureHealthLabel(Math.round(result.cultureIndex));
     const interpretation = generateInterpretation(cultureHealth, result.topStrength, result.keyImprovement, result.organizationType);
     
     return (
       <div className="culture-assessment">
-        <div className="results-container">
+        <div className="results-container" id="results-container">
           {/* Hero Section */}
           <div className="results-hero">
             <div className="success-icon">✨</div>
             <h1 className="results-title">Assessment Complete!</h1>
             <p className="results-subtitle">Here's your culture health snapshot</p>
+            <button className="download-pdf-btn" onClick={downloadPDF}>
+              📥 Download PDF Report
+            </button>
           </div>
 
           {/* Main Score Card */}
