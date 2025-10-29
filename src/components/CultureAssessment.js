@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { ResponsiveRadar } from '@nivo/radar';
 import GaugeChart from 'react-gauge-chart';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
+import { PDFDownloadLink, Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
 import './CultureAssessment.css';
 
 const CultureAssessment = ({ organizationData }) => {
@@ -13,7 +12,6 @@ const CultureAssessment = ({ organizationData }) => {
   const [submitting, setSubmitting] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [result, setResult] = useState(null);
-  const [generatingPDF, setGeneratingPDF] = useState(false);
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
 
   const questionsPerPage = 2;
@@ -128,6 +126,188 @@ const CultureAssessment = ({ organizationData }) => {
     return interpretations[cultureHealth.label] || interpretations['Healthy'];
   };
 
+  // PDF Document Component
+  const PDFDocument = ({ result, cultureHealth, interpretation }) => {
+    const styles = StyleSheet.create({
+      page: {
+        flexDirection: 'column',
+        backgroundColor: '#ffffff',
+        padding: 40,
+        fontFamily: 'Helvetica',
+      },
+      header: {
+        marginBottom: 30,
+        textAlign: 'center',
+      },
+      title: {
+        fontSize: 28,
+        fontWeight: 'bold',
+        color: '#9C4DF4',
+        marginBottom: 10,
+      },
+      subtitle: {
+        fontSize: 14,
+        color: '#6b7280',
+        marginBottom: 30,
+      },
+      scoreSection: {
+        marginBottom: 30,
+        alignItems: 'center',
+      },
+      scoreCircle: {
+        width: 120,
+        height: 120,
+        borderRadius: 60,
+        backgroundColor: cultureHealth.color,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 15,
+      },
+      scoreText: {
+        fontSize: 48,
+        fontWeight: 'bold',
+        color: '#ffffff',
+      },
+      healthLabel: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: cultureHealth.color,
+        marginBottom: 10,
+      },
+      healthInterpretation: {
+        fontSize: 12,
+        color: '#6b7280',
+        textAlign: 'center',
+      },
+      insightsSection: {
+        marginBottom: 25,
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+      },
+      insightCard: {
+        width: '48%',
+        padding: 15,
+        backgroundColor: '#f9fafb',
+        borderRadius: 8,
+      },
+      insightLabel: {
+        fontSize: 10,
+        color: '#6b7280',
+        marginBottom: 5,
+      },
+      insightTitle: {
+        fontSize: 16,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 5,
+      },
+      insightScore: {
+        fontSize: 24,
+        fontWeight: 'bold',
+        color: '#9C4DF4',
+      },
+      interpretationSection: {
+        marginBottom: 25,
+        padding: 20,
+        backgroundColor: '#f9fafb',
+        borderRadius: 8,
+      },
+      sectionTitle: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 10,
+      },
+      interpretationText: {
+        fontSize: 12,
+        color: '#374151',
+        lineHeight: 1.6,
+      },
+      scoresSection: {
+        marginBottom: 25,
+      },
+      scoreRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingVertical: 10,
+        borderBottomWidth: 1,
+        borderBottomColor: '#e5e7eb',
+      },
+      scoreLabel: {
+        fontSize: 14,
+        color: '#111827',
+        fontWeight: 'bold',
+      },
+      scoreValue: {
+        fontSize: 16,
+        color: '#9C4DF4',
+        fontWeight: 'bold',
+      },
+      footer: {
+        marginTop: 'auto',
+        paddingTop: 20,
+        borderTopWidth: 1,
+        borderTopColor: '#e5e7eb',
+        fontSize: 10,
+        color: '#6b7280',
+        textAlign: 'center',
+      },
+    });
+
+    return (
+      <Document>
+        <Page size="A4" style={styles.page}>
+          <View style={styles.header}>
+            <Text style={styles.title}>Culture Health Assessment Report</Text>
+            <Text style={styles.subtitle}>Assessment Completed: {new Date().toLocaleDateString()}</Text>
+          </View>
+
+          <View style={styles.scoreSection}>
+            <View style={styles.scoreCircle}>
+              <Text style={styles.scoreText}>{Math.round(result.cultureIndex)}</Text>
+            </View>
+            <Text style={styles.healthLabel}>{cultureHealth.label}</Text>
+            <Text style={styles.healthInterpretation}>{cultureHealth.interpretation}</Text>
+          </View>
+
+          <View style={styles.insightsSection}>
+            <View style={styles.insightCard}>
+              <Text style={styles.insightLabel}>Top Strength</Text>
+              <Text style={styles.insightTitle}>{result.topStrength.orientation}</Text>
+              <Text style={styles.insightScore}>{Math.round(result.topStrength.score)}%</Text>
+            </View>
+            <View style={styles.insightCard}>
+              <Text style={styles.insightLabel}>Key Opportunity</Text>
+              <Text style={styles.insightTitle}>{result.keyImprovement.orientation}</Text>
+              <Text style={styles.insightScore}>{Math.round(result.keyImprovement.score)}%</Text>
+            </View>
+          </View>
+
+          <View style={styles.interpretationSection}>
+            <Text style={styles.sectionTitle}>What This Means</Text>
+            <Text style={styles.interpretationText}>{interpretation}</Text>
+          </View>
+
+          <View style={styles.scoresSection}>
+            <Text style={styles.sectionTitle}>Detailed Scores</Text>
+            {Object.entries(result.scores).map(([orientation, score]) => (
+              <View key={orientation} style={styles.scoreRow}>
+                <Text style={styles.scoreLabel}>{orientation}</Text>
+                <Text style={styles.scoreValue}>{Math.round(score)}%</Text>
+              </View>
+            ))}
+          </View>
+
+          <View style={styles.footer}>
+            <Text>Generated by Culture Health Check Assessment</Text>
+            {result.organizationName && <Text>Organization: {result.organizationName}</Text>}
+          </View>
+        </Page>
+      </Document>
+    );
+  };
+
   const getCurrentQuestions = () => {
     const startIndex = currentPage * questionsPerPage;
     const endIndex = startIndex + questionsPerPage;
@@ -154,219 +334,6 @@ const CultureAssessment = ({ organizationData }) => {
     );
   }
 
-  const downloadPDF = async () => {
-    try {
-      const element = document.getElementById('results-container');
-      if (!element) {
-        alert('Results container not found. Please refresh the page and try again.');
-        return;
-      }
-
-      // Set loading state
-      setGeneratingPDF(true);
-
-      // Temporarily hide the download button before capture
-      const downloadBtn = document.querySelector('.download-pdf-btn');
-      const originalDisplay = downloadBtn ? downloadBtn.style.display : '';
-      if (downloadBtn) {
-        downloadBtn.style.display = 'none';
-      }
-
-      // Store original styles
-      const originalBg = element.style.background;
-      const originalPadding = element.style.padding;
-      const originalParentBg = element.parentElement ? element.parentElement.style.background : '';
-      
-      // Apply temporary styles for PDF capture
-      element.style.background = '#ffffff';
-      element.style.padding = '20px';
-      if (element.parentElement) {
-        element.parentElement.style.background = '#ffffff';
-      }
-
-      // Scroll to element to ensure it's in view
-      element.scrollIntoView({ behavior: 'instant', block: 'start' });
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      
-      // Wait longer for charts to fully render
-      await new Promise(resolve => setTimeout(resolve, 3000));
-      
-      // Check if element has content
-      if (!element.innerHTML || element.innerHTML.trim() === '') {
-        alert('No content found to export. Please refresh the page and try again.');
-        setGeneratingPDF(false);
-        element.style.background = originalBg;
-        element.style.padding = originalPadding;
-        if (element.parentElement) {
-          element.parentElement.style.background = originalParentBg;
-        }
-        if (downloadBtn) {
-          downloadBtn.style.display = originalDisplay;
-        }
-        return;
-      }
-
-      // Capture the element as canvas with SVG support
-      // Use try-catch to handle any browser extension interference
-      let canvas;
-      try {
-        canvas = await html2canvas(element, {
-          scale: 2,
-          useCORS: true,
-          logging: false,
-          backgroundColor: '#ffffff',
-          width: element.scrollWidth || element.offsetWidth,
-          height: element.scrollHeight || element.offsetHeight,
-          scrollX: 0,
-          scrollY: 0,
-          windowWidth: element.scrollWidth || window.innerWidth,
-          windowHeight: element.scrollHeight || window.innerHeight,
-          allowTaint: true,
-          removeContainer: false,
-          imageTimeout: 15000,
-          onclone: (clonedDoc, element) => {
-            try {
-              // Ensure button is hidden in cloned document too
-              const clonedBtn = clonedDoc.querySelector('.download-pdf-btn');
-              if (clonedBtn) {
-                clonedBtn.style.display = 'none';
-              }
-              
-              // Force all SVG elements to be visible and properly sized
-              const svgs = clonedDoc.querySelectorAll('svg');
-              svgs.forEach(svg => {
-                try {
-                  svg.style.display = 'block';
-                  svg.style.visibility = 'visible';
-                  svg.style.opacity = '1';
-                  svg.style.position = 'relative';
-                  const rect = svg.getBoundingClientRect();
-                  if (rect && rect.width && rect.height) {
-                    svg.setAttribute('width', rect.width.toString());
-                    svg.setAttribute('height', rect.height.toString());
-                  }
-                } catch (svgError) {
-                  console.warn('Error processing SVG:', svgError);
-                }
-              });
-              
-              // Ensure canvas elements are visible
-              const canvases = clonedDoc.querySelectorAll('canvas');
-              canvases.forEach(canvas => {
-                try {
-                  canvas.style.display = 'block';
-                  canvas.style.visibility = 'visible';
-                } catch (canvasError) {
-                  console.warn('Error processing canvas:', canvasError);
-                }
-              });
-            } catch (cloneError) {
-              console.warn('Error in onclone callback:', cloneError);
-            }
-          }
-        });
-      } catch (captureError) {
-        console.error('Error during html2canvas capture:', captureError);
-        // Try capturing again with simpler options
-        canvas = await html2canvas(element, {
-          scale: 1.5,
-          useCORS: true,
-          backgroundColor: '#ffffff',
-          allowTaint: true
-        });
-      }
-
-      // Restore original styles
-      element.style.background = originalBg;
-      element.style.padding = originalPadding;
-      if (element.parentElement) {
-        element.parentElement.style.background = originalParentBg;
-      }
-
-      // Check if canvas has content
-      if (!canvas || canvas.width === 0 || canvas.height === 0) {
-        alert('Failed to capture content. Please try again.');
-        setGeneratingPDF(false);
-        if (downloadBtn) {
-          downloadBtn.style.display = originalDisplay;
-        }
-        return;
-      }
-
-      // Restore button visibility
-      if (downloadBtn) {
-        downloadBtn.style.display = originalDisplay;
-      }
-
-      const imgData = canvas.toDataURL('image/png', 1.0);
-      
-      // Validate image data
-      if (!imgData || imgData === 'data:,') {
-        alert('Failed to generate image data. Please try again.');
-        setGeneratingPDF(false);
-        return;
-      }
-      
-      // Calculate PDF dimensions
-      const imgWidth = 210; // A4 width in mm
-      const pageHeight = 297; // A4 height in mm
-      const imgHeight = (canvas.height * imgWidth) / canvas.width;
-
-      const pdf = new jsPDF('p', 'mm', 'a4');
-      let position = 0;
-
-      // If content fits in one page
-      if (imgHeight <= pageHeight) {
-        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-      } else {
-        // Content spans multiple pages
-        let heightLeft = imgHeight;
-        
-        // Add first page
-        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-        heightLeft -= pageHeight;
-
-        // Add additional pages
-        while (heightLeft > 0) {
-          position = -1 * (imgHeight - heightLeft);
-          pdf.addPage();
-          pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-          heightLeft -= pageHeight;
-        }
-      }
-
-      // Generate filename with date
-      const date = new Date().toISOString().split('T')[0];
-      const orgName = (result && result.organizationName) ? result.organizationName : 'CultureAssessment';
-      const filename = `Culture_Health_Report_${orgName.replace(/\s+/g, '_')}_${date}.pdf`;
-
-      // Save PDF
-      pdf.save(filename);
-
-      // Reset loading state
-      setGeneratingPDF(false);
-    } catch (error) {
-      console.error('Error generating PDF:', error);
-      alert(`Failed to generate PDF: ${error.message}. Please check the console for details.`);
-      setGeneratingPDF(false);
-      
-      // Restore button visibility in case of error
-      const downloadBtn = document.querySelector('.download-pdf-btn');
-      if (downloadBtn) {
-        downloadBtn.style.display = '';
-      }
-      
-      // Restore element styles
-      const element = document.getElementById('results-container');
-      if (element) {
-        element.style.background = '';
-        element.style.padding = '';
-        if (element.parentElement) {
-          element.parentElement.style.background = '';
-        }
-      }
-    }
-  };
 
   if (completed && result) {
     const cultureHealth = getCultureHealthLabel(Math.round(result.cultureIndex));
@@ -378,11 +345,18 @@ const CultureAssessment = ({ organizationData }) => {
           {/* Hero Section */}
           <div className="results-hero">
             <div className="success-icon">✨</div>
+          <div className="results-hero">
+            <div className="success-icon">✨</div>
             <h1 className="results-title">Assessment Complete!</h1>
             <p className="results-subtitle">Here's your culture health snapshot</p>
-            <button className="download-pdf-btn" onClick={downloadPDF} disabled={generatingPDF}>
-              {generatingPDF ? '⏳ Generating PDF...' : '📥 Download PDF Report'}
-            </button>
+            <PDFDownloadLink
+              document={<PDFDocument result={result} cultureHealth={cultureHealth} interpretation={interpretation} />}
+              fileName={`Culture_Health_Report_${result.organizationName ? result.organizationName.replace(/\s+/g, '_') : 'CultureAssessment'}_${new Date().toISOString().split('T')[0]}.pdf`}
+              className="download-pdf-btn"
+            >
+              {({ loading }) => (loading ? '⏳ Generating PDF...' : '📥 Download PDF Report')}
+            </PDFDownloadLink>
+          </div>
           </div>
 
           {/* Main Score Card */}
