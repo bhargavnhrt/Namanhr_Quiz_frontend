@@ -26,6 +26,12 @@ const CultureAssessment = ({ organizationData }) => {
       
       if (data.success) {
         setQuestions(data.data);
+        // Initialize all questions with default value of 5
+        const defaultResponses = {};
+        data.data.forEach(question => {
+          defaultResponses[question.id] = 5;
+        });
+        setResponses(defaultResponses);
       } else {
         console.error('Failed to fetch questions:', data.message);
       }
@@ -305,22 +311,25 @@ const CultureAssessment = ({ organizationData }) => {
             <div className="rating-container">
               <div className="rating-labels">
                 <span>Strongly Disagree</span>
+                <span className="rating-value">{responses[question.id]}</span>
                 <span>Strongly Agree</span>
               </div>
               
-              <div className="rating-scale">
-                {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((score) => (
-                  <label key={score} className="rating-option">
-                    <input
-                      type="radio"
-                      name={`question-${question.id}`}
-                      value={score}
-                      checked={responses[question.id] === score}
-                      onChange={() => handleScoreChange(question.id, score)}
-                    />
-                    <span className="rating-number">{score}</span>
-                  </label>
-                ))}
+              <div className="rating-slider-container">
+                <input
+                  type="range"
+                  min="1"
+                  max="10"
+                  value={responses[question.id]}
+                  onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
+                  className="rating-slider"
+                  name={`question-${question.id}`}
+                />
+                <div className="slider-labels">
+                  <span>1</span>
+                  <span>5</span>
+                  <span>10</span>
+                </div>
               </div>
             </div>
           </div>
