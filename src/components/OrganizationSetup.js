@@ -6,7 +6,8 @@ const OrganizationSetup = ({ onComplete }) => {
     organizationName: '',
     industry: '',
     companySize: '',
-    role: ''
+    role: '',
+    email: ''
   });
 
   const companySizes = [
@@ -65,6 +66,11 @@ const OrganizationSetup = ({ onComplete }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
+    // Validate required fields
+    if (!formData.email) {
+      alert('Please enter your email address.');
+      return;
+    }
     onComplete(formData);
   };
 
@@ -77,6 +83,19 @@ const OrganizationSetup = ({ onComplete }) => {
         </div>
 
         <form onSubmit={handleSubmit} className="setup-form">
+          <div className="form-group">
+            <label htmlFor="email" className="required">Email</label>
+            <input
+              type="email"
+              id="email"
+              value={formData.email}
+              onChange={(e) => handleInputChange('email', e.target.value)}
+              placeholder="Enter your email address"
+              className="form-input"
+              required
+            />
+          </div>
+
           <div className="form-group">
             <label htmlFor="organizationName">Company Name</label>
             <input
