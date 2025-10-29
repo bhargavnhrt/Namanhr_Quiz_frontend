@@ -157,6 +157,7 @@ const OrganizationSetup = ({ onComplete }) => {
               onChange={(e) => handleInputChange('organizationName', e.target.value)}
               placeholder="Enter your company name"
               className="form-input"
+              autoComplete="off"
             />
           </div>
 
