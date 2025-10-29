@@ -207,49 +207,74 @@ const CultureAssessment = ({ organizationData }) => {
       }
 
       // Capture the element as canvas with SVG support
-      const canvas = await html2canvas(element, {
-        scale: 2,
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-        width: element.scrollWidth || element.offsetWidth,
-        height: element.scrollHeight || element.offsetHeight,
-        scrollX: 0,
-        scrollY: 0,
-        windowWidth: element.scrollWidth || window.innerWidth,
-        windowHeight: element.scrollHeight || window.innerHeight,
-        allowTaint: true,
-        removeContainer: false,
-        imageTimeout: 15000,
-        onclone: (clonedDoc, element) => {
-          // Ensure button is hidden in cloned document too
-          const clonedBtn = clonedDoc.querySelector('.download-pdf-btn');
-          if (clonedBtn) {
-            clonedBtn.style.display = 'none';
-          }
-          
-          // Force all SVG elements to be visible and properly sized
-          const svgs = clonedDoc.querySelectorAll('svg');
-          svgs.forEach(svg => {
-            svg.style.display = 'block';
-            svg.style.visibility = 'visible';
-            svg.style.opacity = '1';
-            svg.style.position = 'relative';
-            const rect = svg.getBoundingClientRect();
-            if (rect.width && rect.height) {
-              svg.setAttribute('width', rect.width.toString());
-              svg.setAttribute('height', rect.height.toString());
+      // Use try-catch to handle any browser extension interference
+      let canvas;
+      try {
+        canvas = await html2canvas(element, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff',
+          width: element.scrollWidth || element.offsetWidth,
+          height: element.scrollHeight || element.offsetHeight,
+          scrollX: 0,
+          scrollY: 0,
+          windowWidth: element.scrollWidth || window.innerWidth,
+          windowHeight: element.scrollHeight || window.innerHeight,
+          allowTaint: true,
+          removeContainer: false,
+          imageTimeout: 15000,
+          onclone: (clonedDoc, element) => {
+            try {
+              // Ensure button is hidden in cloned document too
+              const clonedBtn = clonedDoc.querySelector('.download-pdf-btn');
+              if (clonedBtn) {
+                clonedBtn.style.display = 'none';
+              }
+              
+              // Force all SVG elements to be visible and properly sized
+              const svgs = clonedDoc.querySelectorAll('svg');
+              svgs.forEach(svg => {
+                try {
+                  svg.style.display = 'block';
+                  svg.style.visibility = 'visible';
+                  svg.style.opacity = '1';
+                  svg.style.position = 'relative';
+                  const rect = svg.getBoundingClientRect();
+                  if (rect && rect.width && rect.height) {
+                    svg.setAttribute('width', rect.width.toString());
+                    svg.setAttribute('height', rect.height.toString());
+                  }
+                } catch (svgError) {
+                  console.warn('Error processing SVG:', svgError);
+                }
+              });
+              
+              // Ensure canvas elements are visible
+              const canvases = clonedDoc.querySelectorAll('canvas');
+              canvases.forEach(canvas => {
+                try {
+                  canvas.style.display = 'block';
+                  canvas.style.visibility = 'visible';
+                } catch (canvasError) {
+                  console.warn('Error processing canvas:', canvasError);
+                }
+              });
+            } catch (cloneError) {
+              console.warn('Error in onclone callback:', cloneError);
             }
-          });
-          
-          // Ensure canvas elements are visible
-          const canvases = clonedDoc.querySelectorAll('canvas');
-          canvases.forEach(canvas => {
-            canvas.style.display = 'block';
-            canvas.style.visibility = 'visible';
-          });
-        }
-      });
+          }
+        });
+      } catch (captureError) {
+        console.error('Error during html2canvas capture:', captureError);
+        // Try capturing again with simpler options
+        canvas = await html2canvas(element, {
+          scale: 1.5,
+          useCORS: true,
+          backgroundColor: '#ffffff',
+          allowTaint: true
+        });
+      }
 
       // Restore original styles
       element.style.background = originalBg;
