@@ -285,18 +285,6 @@ const CultureAssessment = ({ organizationData }) => {
 
   return (
     <div className="culture-assessment">
-      <div className="assessment-header">
-        <div className="progress-info">
-          <span>Page {currentPage + 1} of {totalPages}</span>
-          <div className="progress-bar">
-            <div 
-              className="progress-fill" 
-              style={{ width: `${((currentPage + 1) / totalPages) * 100}%` }}
-            ></div>
-          </div>
-        </div>
-      </div>
-
       <div className="questions-container">
         {getCurrentQuestions().map((question) => (
           <div key={question.id} className="question-card">
