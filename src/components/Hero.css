@@ -372,59 +372,135 @@
   }
 }
 
-/* Assessment Section Styles - Minimalist Design */
+/* Assessment Section Styles - Modern Sleek Design */
 .assessment-section {
   margin-top: 80px;
-  background: white;
-  border-radius: 16px;
-  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.06);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(249, 249, 255, 0.95) 100%);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(156, 77, 244, 0.15),
+              0 8px 24px rgba(0, 0, 0, 0.08);
   overflow: hidden;
-  border: 1px solid #e5e7eb;
+  border: 1px solid rgba(156, 77, 244, 0.1);
+  backdrop-filter: blur(20px);
+  position: relative;
+  animation: slideUpFade 0.5s ease-out;
+}
+
+.assessment-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-primary));
+  background-size: 200% 100%;
+  animation: shimmer 3s infinite;
+}
+
+@keyframes slideUpFade {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
 }
 
 .assessment-header {
   display: flex;
   justify-content: flex-end;
   align-items: center;
-  padding: 20px 24px;
-  background: transparent;
-  border-bottom: 1px solid #f3f4f6;
+  padding: 24px 32px;
+  background: linear-gradient(135deg, rgba(156, 77, 244, 0.05) 0%, rgba(61, 156, 156, 0.05) 100%);
+  border-bottom: 1px solid rgba(156, 77, 244, 0.1);
+  backdrop-filter: blur(10px);
 }
 
 .close-btn {
-  background: #f9fafb;
-  border: 1px solid #e5e7eb;
-  color: #6b7280;
-  font-size: 18px;
+  background: white;
+  border: 2px solid var(--color-primary);
+  color: var(--color-primary);
+  font-size: 20px;
   cursor: pointer;
   padding: 0;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-  font-weight: 400;
+  border-radius: 12px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+  box-shadow: 0 2px 8px rgba(156, 77, 244, 0.1);
 }
 
 .close-btn:hover {
-  background: #f3f4f6;
-  border-color: #d1d5db;
-  color: #374151;
+  background: var(--color-primary);
+  color: white;
+  transform: scale(1.1) rotate(90deg);
+  box-shadow: 0 4px 16px rgba(156, 77, 244, 0.3);
 }
 
 /* Assessment Content Area */
 .assessment-content {
-  padding: 32px;
-  background: white;
+  padding: 48px 40px;
+  background: transparent;
+  position: relative;
+}
+
+.assessment-content::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 40px;
+  right: 40px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(156, 77, 244, 0.2), transparent);
 }
 
 /* Enhanced mobile responsiveness */
 @media (max-width: 768px) {
   .assessment-section {
     margin-top: 40px;
-    border-radius: 12px;
+    border-radius: 20px;
+  }
+  
+  .assessment-header {
+    padding: 20px 24px;
+  }
+  
+  .assessment-content {
+    padding: 32px 24px;
+  }
+  
+  .assessment-content::before {
+    left: 24px;
+    right: 24px;
+  }
+  
+  .close-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+}
+
+@media (max-width: 480px) {
+  .assessment-section {
+    margin-top: 24px;
+    border-radius: 16px;
   }
   
   .assessment-header {
@@ -435,24 +511,14 @@
     padding: 24px 20px;
   }
   
+  .assessment-content::before {
+    left: 20px;
+    right: 20px;
+  }
+  
   .close-btn {
     width: 32px;
     height: 32px;
     font-size: 16px;
-  }
-}
-
-@media (max-width: 480px) {
-  .assessment-section {
-    margin-top: 24px;
-    border-radius: 12px;
-  }
-  
-  .assessment-header {
-    padding: 16px;
-  }
-  
-  .assessment-content {
-    padding: 20px 16px;
   }
 }
