@@ -10,7 +10,7 @@ const CultureAssessment = ({ organizationData }) => {
   const [maturityStageLoading, setMaturityStageLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(0); // 0 = maturity stage question, 1+ = culture questions
   const [responses, setResponses] = useState({});
-  const [maturityStage, setMaturityStage] = useState(organizationData?.maturityStage || '');
+  const [maturityStage, setMaturityStage] = useState(organizationData?.maturityStage || 'GROWTH');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [completed, setCompleted] = useState(false);
