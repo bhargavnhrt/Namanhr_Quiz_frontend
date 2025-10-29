@@ -96,8 +96,8 @@
 
 /* Maturity Options */
 .maturity-options {
-  display: flex;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
   gap: 16px;
 }
 
@@ -261,6 +261,10 @@
   
   .setup-header p {
     font-size: 1.1rem;
+  }
+  
+  .maturity-options {
+    grid-template-columns: 1fr;
   }
   
   .maturity-option {
