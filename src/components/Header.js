@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
+import logoImage from '../Assets/Logo.png';
 
 const Header = () => {
   return (
@@ -9,7 +10,7 @@ const Header = () => {
         <div className="header-content">
           <div className="logo">
             <Link to="/" className="logo-link">
-              <img src="/enculture-logo.png" alt="Enculture" className="logo-img" />
+              <img src={logoImage} alt="Enculture" className="logo-img" />
               <div className="logo-text">
                 <h1>Enculture</h1>
               </div>
