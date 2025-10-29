@@ -79,6 +79,12 @@ const CultureAssessment = ({ organizationData }) => {
       
       if (data.success) {
         setQuestions(data.data);
+        // Initialize all questions with default value of 5
+        const defaultResponses = {};
+        data.data.forEach(question => {
+          defaultResponses[question.id] = 5;
+        });
+        setResponses(defaultResponses);
       } else {
         console.error('Failed to fetch questions:', data.message);
       }
