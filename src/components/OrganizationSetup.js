@@ -56,59 +56,6 @@ const OrganizationSetup = ({ onComplete }) => {
     'Other'
   ];
 
-  useEffect(() => {
-    fetchMaturityStages();
-  }, []);
-
-  const fetchMaturityStages = async () => {
-    try {
-      const response = await fetch('http://localhost:3000/api/maturity-stages');
-      const data = await response.json();
-      
-      if (data.success) {
-        setMaturityStages(data.data);
-      } else {
-        console.error('Error fetching maturity stages:', data.message);
-        // Fallback to hardcoded stages if API fails
-        setMaturityStages(getFallbackStages());
-      }
-    } catch (error) {
-      console.error('Error fetching maturity stages:', error);
-      // Fallback to hardcoded stages
-      setMaturityStages(getFallbackStages());
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  const getFallbackStages = () => [
-    {
-      code: 'STARTUP',
-      label: 'Start-Up',
-      description: 'Fast-growing, still setting structure and processes.'
-    },
-    {
-      code: 'TURNAROUND',
-      label: 'Turnaround',
-      description: 'Regaining performance and focus after a difficult phase.'
-    },
-    {
-      code: 'GROWTH',
-      label: 'Accelerated Growth',
-      description: 'Scaling quickly, adding people, markets, or products.'
-    },
-    {
-      code: 'REALIGN',
-      label: 'Realignment',
-      description: 'Changing direction, structure, or leadership to stay relevant.'
-    },
-    {
-      code: 'SUSTAIN',
-      label: 'Sustaining Success',
-      description: 'Established and stable; focused on innovation and renewal.'
-    }
-  ];
-
   const handleInputChange = (field, value) => {
     setFormData(prev => ({
       ...prev,
@@ -118,23 +65,8 @@ const OrganizationSetup = ({ onComplete }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (formData.maturityStage) {
-      onComplete(formData);
-    }
+    onComplete(formData);
   };
-
-  if (loading) {
-    return (
-      <div className="organization-setup">
-        <div className="setup-container">
-          <div className="loading">
-            <div className="spinner"></div>
-            <p>Loading maturity stages...</p>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="organization-setup">
