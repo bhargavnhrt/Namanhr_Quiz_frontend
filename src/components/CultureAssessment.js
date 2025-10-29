@@ -175,17 +175,6 @@ const CultureAssessment = ({ organizationData }) => {
       // Store original styles
       const originalBg = element.style.background;
       const originalPadding = element.style.padding;
-      
-      // Apply temporary styles for PDF capture
-      element.style.background = '#ffffff';
-      element.style.padding = '20px';
-
-      // Scroll to top to ensure we capture from the beginning
-      window.scrollTo({ top: 0, behavior: 'instant' });
-      
-      // Store original styles
-      const originalBg = element.style.background;
-      const originalPadding = element.style.padding;
       const originalParentBg = element.parentElement ? element.parentElement.style.background : '';
       
       // Apply temporary styles for PDF capture
@@ -268,10 +257,6 @@ const CultureAssessment = ({ organizationData }) => {
       if (element.parentElement) {
         element.parentElement.style.background = originalParentBg;
       }
-
-      // Restore original styles
-      element.style.background = originalBg;
-      element.style.padding = originalPadding;
 
       // Check if canvas has content
       if (!canvas || canvas.width === 0 || canvas.height === 0) {
