@@ -6,8 +6,11 @@ import './CultureAssessment.css';
 
 const CultureAssessment = ({ organizationData }) => {
   const [questions, setQuestions] = useState([]);
-  const [currentPage, setCurrentPage] = useState(0);
+  const [maturityStages, setMaturityStages] = useState([]);
+  const [maturityStageLoading, setMaturityStageLoading] = useState(true);
+  const [currentPage, setCurrentPage] = useState(0); // 0 = maturity stage question, 1+ = culture questions
   const [responses, setResponses] = useState({});
+  const [maturityStage, setMaturityStage] = useState(organizationData?.maturityStage || '');
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [completed, setCompleted] = useState(false);
@@ -15,11 +18,59 @@ const CultureAssessment = ({ organizationData }) => {
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
 
   const questionsPerPage = 2;
-  const totalPages = Math.ceil(questions.length / questionsPerPage);
+  const totalPages = Math.ceil(questions.length / questionsPerPage); // Pages for culture questions only
   
   useEffect(() => {
     fetchQuestions();
+    fetchMaturityStages();
   }, []);
+
+  const fetchMaturityStages = async () => {
+    try {
+      const response = await fetch('http://localhost:3000/api/maturity-stages');
+      const data = await response.json();
+      
+      if (data.success) {
+        setMaturityStages(data.data);
+      } else {
+        console.error('Error fetching maturity stages:', data.message);
+        setMaturityStages(getFallbackStages());
+      }
+    } catch (error) {
+      console.error('Error fetching maturity stages:', error);
+      setMaturityStages(getFallbackStages());
+    } finally {
+      setMaturityStageLoading(false);
+    }
+  };
+
+  const getFallbackStages = () => [
+    {
+      code: 'STARTUP',
+      label: 'Start-Up',
+      description: 'Fast-growing, still setting structure and processes.'
+    },
+    {
+      code: 'TURNAROUND',
+      label: 'Turnaround',
+      description: 'Regaining performance and focus after a difficult phase.'
+    },
+    {
+      code: 'GROWTH',
+      label: 'Accelerated Growth',
+      description: 'Scaling quickly, adding people, markets, or products.'
+    },
+    {
+      code: 'REALIGN',
+      label: 'Realignment',
+      description: 'Changing direction, structure, or leadership to stay relevant.'
+    },
+    {
+      code: 'SUSTAIN',
+      label: 'Sustaining Success',
+      description: 'Established and stable; focused on innovation and renewal.'
+    }
+  ];
 
   const fetchQuestions = async () => {
     try {
@@ -38,6 +89,10 @@ const CultureAssessment = ({ organizationData }) => {
     }
   };
 
+  const handleMaturityStageChange = (stageCode) => {
+    setMaturityStage(stageCode);
+  };
+
   const handleScoreChange = (questionId, score) => {
     setResponses(prev => ({
       ...prev,
@@ -46,7 +101,15 @@ const CultureAssessment = ({ organizationData }) => {
   };
 
   const handleNext = () => {
-    if (currentPage < totalPages - 1) {
+    // If on maturity stage page (page 0), require maturity stage to be selected
+    if (currentPage === 0) {
+      if (!maturityStage) {
+        alert('Please select your organization type to continue.');
+        return;
+      }
+    }
+    
+    if (currentPage < totalPages) {
       setCurrentPage(prev => prev + 1);
     }
   };
@@ -80,7 +143,7 @@ const CultureAssessment = ({ organizationData }) => {
         body: JSON.stringify({
           sessionId,
           responses: formattedResponses,
-          organizationType: organizationData?.maturityStage || 'GROWTH',
+          organizationType: maturityStage || organizationData?.maturityStage || 'GROWTH',
           organizationName: organizationData?.organizationName || '',
           industry: organizationData?.industry || ''
         }),
@@ -309,17 +372,25 @@ const CultureAssessment = ({ organizationData }) => {
   };
 
   const getCurrentQuestions = () => {
-    const startIndex = currentPage * questionsPerPage;
+    // Page 0 is maturity stage question, pages 1+ are culture questions
+    if (currentPage === 0) return [];
+    const startIndex = (currentPage - 1) * questionsPerPage;
     const endIndex = startIndex + questionsPerPage;
     return questions.slice(startIndex, endIndex);
   };
 
   const isCurrentPageComplete = () => {
+    if (currentPage === 0) {
+      return !!maturityStage;
+    }
     const currentQuestions = getCurrentQuestions();
     return currentQuestions.every(q => responses[q.id] !== undefined);
   };
 
   const isAllComplete = () => {
+    // Check maturity stage is selected
+    if (!maturityStage) return false;
+    // Check all culture questions are answered
     return questions.every(q => responses[q.id] !== undefined);
   };
 
@@ -497,48 +568,98 @@ const CultureAssessment = ({ organizationData }) => {
 
   return (
     <div className="culture-assessment">
-      <div className="assessment-intro">
-        <h2 className="intro-heading">Let's Assess Your Culture</h2>
-        <p className="intro-text">
-          Help us understand your organization's culture by rating each statement. 
-          Your honest responses will provide valuable insights into your workplace dynamics and opportunities for growth.
-        </p>
-      </div>
-
-      <div className="questions-container">
-        {getCurrentQuestions().map((question) => (
-          <div key={question.id} className="question-card">
-            <div className="question-header">
-              <h3>Question {question.id}</h3>
+      {/* Maturity Stage Question (Page 0) */}
+      {currentPage === 0 && (
+        <>
+          {maturityStageLoading ? (
+            <div className="loading">
+              <div className="spinner"></div>
+              <p>Loading organization types...</p>
             </div>
-            
-            <p className="question-text">{question.text}</p>
-            
-            <div className="rating-container">
-              <div className="rating-labels">
-                <span>Strongly Disagree</span>
-                <span>Strongly Agree</span>
+          ) : (
+            <div className="question-card maturity-stage-question">
+              <div className="question-header">
+                <h3>Question 1</h3>
               </div>
+              <p className="question-text">Our organization could be best described as:</p>
               
-              <div className="rating-slider-container">
-                <input
-                  type="range"
-                  min="1"
-                  max="10"
-                  value={responses[question.id] || 5}
-                  onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
-                  className="rating-slider"
-                />
-                <div className="slider-labels">
-                  <span>1</span>
-                  <span className="slider-value">{responses[question.id] || 5}</span>
-                  <span>10</span>
+              <div className="maturity-options">
+                {maturityStages.map(stage => (
+                  <div
+                    key={stage.code}
+                    className={`maturity-option ${maturityStage === stage.code ? 'selected' : ''}`}
+                    onClick={() => handleMaturityStageChange(stage.code)}
+                    title={stage.description}
+                  >
+                    <div className="option-header">
+                      <input
+                        type="radio"
+                        name="maturityStage"
+                        value={stage.code}
+                        checked={maturityStage === stage.code}
+                        onChange={() => handleMaturityStageChange(stage.code)}
+                        className="radio-input"
+                      />
+                      <span className="option-label">{stage.label}</span>
+                      <span className="hover-tooltip">{stage.description}</span>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {/* Culture Questions (Pages 1+) */}
+      {currentPage > 0 && (
+        <>
+          {currentPage === 1 && (
+            <div className="assessment-intro">
+              <h2 className="intro-heading">Let's Assess Your Culture</h2>
+              <p className="intro-text">
+                Help us understand your organization's culture by rating each statement. 
+                Your honest responses will provide valuable insights into your workplace dynamics and opportunities for growth.
+              </p>
+            </div>
+          )}
+
+          <div className="questions-container">
+            {getCurrentQuestions().map((question) => (
+              <div key={question.id} className="question-card">
+                <div className="question-header">
+                  <h3>Question {question.id}</h3>
+                </div>
+                
+                <p className="question-text">{question.text}</p>
+                
+                <div className="rating-container">
+                  <div className="rating-labels">
+                    <span>Strongly Disagree</span>
+                    <span>Strongly Agree</span>
+                  </div>
+                  
+                  <div className="rating-slider-container">
+                    <input
+                      type="range"
+                      min="1"
+                      max="10"
+                      value={responses[question.id] || 5}
+                      onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
+                      className="rating-slider"
+                    />
+                    <div className="slider-labels">
+                      <span>1</span>
+                      <span className="slider-value">{responses[question.id] || 5}</span>
+                      <span>10</span>
+                    </div>
+                  </div>
                 </div>
               </div>
-            </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </>
+      )}
 
       <div className="navigation">
         <button 
@@ -549,7 +670,7 @@ const CultureAssessment = ({ organizationData }) => {
           Previous
         </button>
         
-        {currentPage === totalPages - 1 ? (
+        {currentPage === totalPages ? (
           <button 
             onClick={handleSubmit}
             disabled={!isAllComplete() || submitting}
