@@ -520,28 +520,20 @@ const CultureAssessment = ({ organizationData }) => {
                 <span>Strongly Agree</span>
               </div>
               
-              <div className="smiley-rating-container">
-                {[
-                  { value: 1 },
-                  { value: 2 },
-                  { value: 3 },
-                  { value: 4 },
-                  { value: 5 },
-                  { value: 6 },
-                  { value: 7 },
-                  { value: 8 },
-                  { value: 9 },
-                  { value: 10 }
-                ].map((item) => (
-                  <button
-                    key={item.value}
-                    type="button"
-                    className={`smiley-button ${responses[question.id] === item.value ? 'selected' : ''}`}
-                    onClick={() => handleScoreChange(question.id, item.value)}
-                  >
-                    <span className="smiley-value">{item.value}</span>
-                  </button>
-                ))}
+              <div className="rating-slider-container">
+                <input
+                  type="range"
+                  min="1"
+                  max="10"
+                  value={responses[question.id] || 5}
+                  onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
+                  className="rating-slider"
+                />
+                <div className="slider-labels">
+                  <span>1</span>
+                  <span className="slider-value">{responses[question.id] || 5}</span>
+                  <span>10</span>
+                </div>
               </div>
             </div>
           </div>
