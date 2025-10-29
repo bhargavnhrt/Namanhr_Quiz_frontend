@@ -90,29 +90,25 @@ const Hero = () => {
           </div>
         </div>
         
-        {/* Organization Setup Modal */}
+        {/* Organization Setup */}
         {showOrganizationSetup && (
-          <div className="assessment-overlay">
-            <div className="assessment-container">
-              <div className="assessment-header">
-                <h2>Organization Setup</h2>
-                <button onClick={handleBackToHome} className="close-btn">×</button>
-              </div>
-              <OrganizationSetup onComplete={handleOrganizationComplete} />
+          <div className="assessment-section">
+            <div className="assessment-header">
+              <h2>Organization Setup</h2>
+              <button onClick={handleBackToHome} className="close-btn">×</button>
             </div>
+            <OrganizationSetup onComplete={handleOrganizationComplete} />
           </div>
         )}
         
         {/* Culture Assessment */}
         {showAssessment && (
-          <div className="assessment-overlay">
-            <div className="assessment-container">
-              <div className="assessment-header">
-                <h2>Culture Assessment</h2>
-                <button onClick={handleBackToHome} className="close-btn">×</button>
-              </div>
-              <CultureAssessment organizationData={organizationData} />
+          <div className="assessment-section">
+            <div className="assessment-header">
+              <h2>Culture Assessment</h2>
+              <button onClick={handleBackToHome} className="close-btn">×</button>
             </div>
+            <CultureAssessment organizationData={organizationData} />
           </div>
         )}
       </div>
