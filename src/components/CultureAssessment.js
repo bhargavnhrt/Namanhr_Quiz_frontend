@@ -28,7 +28,8 @@ const CultureAssessment = ({ organizationData }) => {
 
   const fetchMaturityStages = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/maturity-stages');
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${apiUrl}/api/maturity-stages`);
       const data = await response.json();
       
       if (data.success) {
@@ -75,7 +76,8 @@ const CultureAssessment = ({ organizationData }) => {
 
   const fetchQuestions = async () => {
     try {
-      const response = await fetch('http://localhost:3000/api/culture/questions');
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${apiUrl}/api/culture/questions`);
       const data = await response.json();
       
       if (data.success) {
@@ -142,7 +144,8 @@ const CultureAssessment = ({ organizationData }) => {
         };
       });
 
-      const response = await fetch('http://localhost:3000/api/culture/results', {
+      const apiUrl = process.env.REACT_APP_API_URL || 'http://localhost:3000';
+      const response = await fetch(`${apiUrl}/api/culture/results`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -152,7 +155,10 @@ const CultureAssessment = ({ organizationData }) => {
           responses: formattedResponses,
           organizationType: maturityStage || organizationData?.maturityStage || 'GROWTH',
           organizationName: organizationData?.organizationName || '',
-          industry: organizationData?.industry || ''
+          industry: organizationData?.industry || '',
+          email: organizationData?.email || '',
+          companySize: organizationData?.companySize || '',
+          role: organizationData?.role || ''
         }),
       });
 
