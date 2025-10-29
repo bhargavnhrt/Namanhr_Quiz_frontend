@@ -11,9 +11,6 @@ const Header = () => {
           <div className="logo">
             <Link to="/" className="logo-link">
               <img src={logoImage} alt="Enculture" className="logo-img" />
-              <div className="logo-text">
-                <h1>Enculture</h1>
-              </div>
             </Link>
           </div>
           <nav className="nav">
