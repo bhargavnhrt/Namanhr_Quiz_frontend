@@ -157,44 +157,112 @@ const CultureAssessment = ({ organizationData }) => {
   const downloadPDF = async () => {
     try {
       const element = document.getElementById('results-container');
-      if (!element) return;
-
-      // Temporarily hide the download button before capture
-      const downloadBtn = document.querySelector('.download-pdf-btn');
-      const originalDisplay = downloadBtn ? downloadBtn.style.display : 'none';
-      if (downloadBtn) {
-        downloadBtn.style.display = 'none';
+      if (!element) {
+        alert('Results container not found. Please refresh the page and try again.');
+        return;
       }
 
       // Set loading state
       setGeneratingPDF(true);
 
-      // Wait a moment for the button to be hidden before capturing
-      await new Promise(resolve => setTimeout(resolve, 100));
+      // Temporarily hide the download button before capture
+      const downloadBtn = document.querySelector('.download-pdf-btn');
+      const originalDisplay = downloadBtn ? downloadBtn.style.display : '';
+      if (downloadBtn) {
+        downloadBtn.style.display = 'none';
+      }
 
-      // Capture the element as canvas
+      // Store original styles
+      const originalBg = element.style.background;
+      const originalPadding = element.style.padding;
+      
+      // Apply temporary styles for PDF capture
+      element.style.background = '#ffffff';
+      element.style.padding = '20px';
+
+      // Scroll to top to ensure we capture from the beginning
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      
+      // Wait for charts and content to fully render
+      await new Promise(resolve => setTimeout(resolve, 2000));
+
+      // Check if element has content
+      if (!element.innerHTML || element.innerHTML.trim() === '') {
+        alert('No content found to export. Please refresh the page and try again.');
+        setGeneratingPDF(false);
+        element.style.background = originalBg;
+        element.style.padding = originalPadding;
+        if (downloadBtn) {
+          downloadBtn.style.display = originalDisplay;
+        }
+        return;
+      }
+
+      // Capture the element as canvas with better options
       const canvas = await html2canvas(element, {
         scale: 2,
         useCORS: true,
-        logging: false,
+        logging: true, // Enable logging to debug
         backgroundColor: '#ffffff',
+        width: element.scrollWidth,
+        height: element.scrollHeight,
+        scrollX: 0,
+        scrollY: 0,
         windowWidth: element.scrollWidth,
         windowHeight: element.scrollHeight,
-        onclone: (clonedDoc) => {
+        allowTaint: false,
+        foreignObjectRendering: false,
+        onclone: (clonedDoc, element) => {
           // Ensure button is hidden in cloned document too
           const clonedBtn = clonedDoc.querySelector('.download-pdf-btn');
           if (clonedBtn) {
             clonedBtn.style.display = 'none';
           }
+          
+          // Ensure all SVG elements are visible
+          const svgs = clonedDoc.querySelectorAll('svg');
+          svgs.forEach(svg => {
+            svg.style.display = 'block';
+            svg.style.visibility = 'visible';
+            svg.style.opacity = '1';
+          });
+          
+          // Ensure canvas elements are visible
+          const canvases = clonedDoc.querySelectorAll('canvas');
+          canvases.forEach(canvas => {
+            canvas.style.display = 'block';
+            canvas.style.visibility = 'visible';
+          });
         }
       });
+
+      // Restore original styles
+      element.style.background = originalBg;
+      element.style.padding = originalPadding;
+
+      // Check if canvas has content
+      if (!canvas || canvas.width === 0 || canvas.height === 0) {
+        alert('Failed to capture content. Please try again.');
+        setGeneratingPDF(false);
+        if (downloadBtn) {
+          downloadBtn.style.display = originalDisplay;
+        }
+        return;
+      }
 
       // Restore button visibility
       if (downloadBtn) {
         downloadBtn.style.display = originalDisplay;
       }
 
-      const imgData = canvas.toDataURL('image/png');
+      const imgData = canvas.toDataURL('image/png', 1.0);
+      
+      // Validate image data
+      if (!imgData || imgData === 'data:,') {
+        alert('Failed to generate image data. Please try again.');
+        setGeneratingPDF(false);
+        return;
+      }
       
       // Calculate PDF dimensions
       const imgWidth = 210; // A4 width in mm
@@ -236,7 +304,7 @@ const CultureAssessment = ({ organizationData }) => {
       setGeneratingPDF(false);
     } catch (error) {
       console.error('Error generating PDF:', error);
-      alert('Failed to generate PDF. Please try again.');
+      alert(`Failed to generate PDF: ${error.message}. Please check the console for details.`);
       setGeneratingPDF(false);
       
       // Restore button visibility in case of error
