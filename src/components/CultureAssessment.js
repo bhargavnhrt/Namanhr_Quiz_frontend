@@ -13,6 +13,7 @@ const CultureAssessment = ({ organizationData }) => {
   const [submitting, setSubmitting] = useState(false);
   const [completed, setCompleted] = useState(false);
   const [result, setResult] = useState(null);
+  const [generatingPDF, setGeneratingPDF] = useState(false);
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
 
   const questionsPerPage = 2;
@@ -158,12 +159,18 @@ const CultureAssessment = ({ organizationData }) => {
       const element = document.getElementById('results-container');
       if (!element) return;
 
-      // Show loading state
+      // Temporarily hide the download button before capture
       const downloadBtn = document.querySelector('.download-pdf-btn');
+      const originalDisplay = downloadBtn ? downloadBtn.style.display : 'none';
       if (downloadBtn) {
-        downloadBtn.disabled = true;
-        downloadBtn.textContent = 'Generating PDF...';
+        downloadBtn.style.display = 'none';
       }
+
+      // Set loading state
+      setGeneratingPDF(true);
+
+      // Wait a moment for the button to be hidden before capturing
+      await new Promise(resolve => setTimeout(resolve, 100));
 
       // Capture the element as canvas
       const canvas = await html2canvas(element, {
@@ -172,8 +179,20 @@ const CultureAssessment = ({ organizationData }) => {
         logging: false,
         backgroundColor: '#ffffff',
         windowWidth: element.scrollWidth,
-        windowHeight: element.scrollHeight
+        windowHeight: element.scrollHeight,
+        onclone: (clonedDoc) => {
+          // Ensure button is hidden in cloned document too
+          const clonedBtn = clonedDoc.querySelector('.download-pdf-btn');
+          if (clonedBtn) {
+            clonedBtn.style.display = 'none';
+          }
+        }
       });
+
+      // Restore button visibility
+      if (downloadBtn) {
+        downloadBtn.style.display = originalDisplay;
+      }
 
       const imgData = canvas.toDataURL('image/png');
       
@@ -181,21 +200,28 @@ const CultureAssessment = ({ organizationData }) => {
       const imgWidth = 210; // A4 width in mm
       const pageHeight = 297; // A4 height in mm
       const imgHeight = (canvas.height * imgWidth) / canvas.width;
-      let heightLeft = imgHeight;
 
       const pdf = new jsPDF('p', 'mm', 'a4');
       let position = 0;
 
-      // Add first page
-      pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
-      heightLeft -= pageHeight;
-
-      // Add additional pages if content is longer than one page
-      while (heightLeft > 0) {
-        position = heightLeft - imgHeight;
-        pdf.addPage();
+      // If content fits in one page
+      if (imgHeight <= pageHeight) {
+        pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+      } else {
+        // Content spans multiple pages
+        let heightLeft = imgHeight;
+        
+        // Add first page
         pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
         heightLeft -= pageHeight;
+
+        // Add additional pages
+        while (heightLeft > 0) {
+          position = -1 * (imgHeight - heightLeft);
+          pdf.addPage();
+          pdf.addImage(imgData, 'PNG', 0, position, imgWidth, imgHeight);
+          heightLeft -= pageHeight;
+        }
       }
 
       // Generate filename with date
@@ -206,18 +232,17 @@ const CultureAssessment = ({ organizationData }) => {
       // Save PDF
       pdf.save(filename);
 
-      // Reset button state
-      if (downloadBtn) {
-        downloadBtn.disabled = false;
-        downloadBtn.textContent = '📥 Download PDF Report';
-      }
+      // Reset loading state
+      setGeneratingPDF(false);
     } catch (error) {
       console.error('Error generating PDF:', error);
       alert('Failed to generate PDF. Please try again.');
+      setGeneratingPDF(false);
+      
+      // Restore button visibility in case of error
       const downloadBtn = document.querySelector('.download-pdf-btn');
       if (downloadBtn) {
-        downloadBtn.disabled = false;
-        downloadBtn.textContent = '📥 Download PDF Report';
+        downloadBtn.style.display = '';
       }
     }
   };
@@ -234,8 +259,8 @@ const CultureAssessment = ({ organizationData }) => {
             <div className="success-icon">✨</div>
             <h1 className="results-title">Assessment Complete!</h1>
             <p className="results-subtitle">Here's your culture health snapshot</p>
-            <button className="download-pdf-btn" onClick={downloadPDF}>
-              📥 Download PDF Report
+            <button className="download-pdf-btn" onClick={downloadPDF} disabled={generatingPDF}>
+              {generatingPDF ? '⏳ Generating PDF...' : '📥 Download PDF Report'}
             </button>
           </div>
 
