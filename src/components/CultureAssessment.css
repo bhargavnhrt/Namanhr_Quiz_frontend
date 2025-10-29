@@ -731,13 +731,16 @@
   font-size: 4rem;
   font-weight: 700;
   line-height: 1;
-  margin-bottom: 4px;
+  margin: 0;
+  white-space: nowrap;
 }
 
 .score-label-modern {
-  font-size: 1.5rem;
+  font-size: 2rem;
+  font-weight: 600;
+  margin-left: 2px;
   opacity: 0.9;
-  font-weight: 500;
+  display: inline;
 }
 
 .culture-health-modern {
@@ -1431,6 +1434,10 @@
   
   .score-value-modern {
     font-size: 3rem;
+  }
+  
+  .score-label-modern {
+    font-size: 1.5rem;
   }
   
   .health-label {
