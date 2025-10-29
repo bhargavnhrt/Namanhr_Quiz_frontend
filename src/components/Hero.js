@@ -1,8 +1,28 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
+import React, { useState } from 'react';
 import './Hero.css';
+import OrganizationSetup from './OrganizationSetup';
+import CultureAssessment from './CultureAssessment';
 
 const Hero = () => {
+  const [showAssessment, setShowAssessment] = useState(false);
+  const [organizationData, setOrganizationData] = useState(null);
+  const [showOrganizationSetup, setShowOrganizationSetup] = useState(false);
+
+  const handleStartAssessment = () => {
+    setShowOrganizationSetup(true);
+  };
+
+  const handleOrganizationComplete = (data) => {
+    setOrganizationData(data);
+    setShowOrganizationSetup(false);
+    setShowAssessment(true);
+  };
+
+  const handleBackToHome = () => {
+    setShowAssessment(false);
+    setShowOrganizationSetup(false);
+    setOrganizationData(null);
+  };
 
   return (
     <section id="home" className="hero">
@@ -22,9 +42,9 @@ const Hero = () => {
               Map your organization's cultural strengths and blind spots in under 3 minutes
             </p>
             <div className="hero-buttons">
-              <Link to="/culture-assessment" className="btn btn-primary">
+              <button onClick={handleStartAssessment} className="btn btn-primary">
                 Start Assessment
-              </Link>
+              </button>
               <a href="#about" className="btn btn-secondary">Learn More</a>
             </div>
           </div>
@@ -69,9 +89,33 @@ const Hero = () => {
             </div>
           </div>
         </div>
+        
+        {/* Organization Setup Modal */}
+        {showOrganizationSetup && (
+          <div className="assessment-overlay">
+            <div className="assessment-container">
+              <div className="assessment-header">
+                <h2>Organization Setup</h2>
+                <button onClick={handleBackToHome} className="close-btn">×</button>
+              </div>
+              <OrganizationSetup onComplete={handleOrganizationComplete} />
+            </div>
+          </div>
+        )}
+        
+        {/* Culture Assessment */}
+        {showAssessment && (
+          <div className="assessment-overlay">
+            <div className="assessment-container">
+              <div className="assessment-header">
+                <h2>Culture Assessment</h2>
+                <button onClick={handleBackToHome} className="close-btn">×</button>
+              </div>
+              <CultureAssessment organizationData={organizationData} />
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
 };
-
-export default Hero;
