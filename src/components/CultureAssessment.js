@@ -222,6 +222,9 @@ const CultureAssessment = ({ organizationData }) => {
       logoContainer: {
         marginBottom: 12,
         alignItems: 'center',
+        backgroundColor: '#ffffff',
+        padding: 10,
+        borderRadius: 8,
       },
       logo: {
         width: 120,
