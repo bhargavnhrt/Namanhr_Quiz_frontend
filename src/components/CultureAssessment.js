@@ -183,35 +183,55 @@ const CultureAssessment = ({ organizationData }) => {
       // Scroll to top to ensure we capture from the beginning
       window.scrollTo({ top: 0, behavior: 'instant' });
       
-      // Wait for charts and content to fully render
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Store original styles
+      const originalBg = element.style.background;
+      const originalPadding = element.style.padding;
+      const originalParentBg = element.parentElement ? element.parentElement.style.background : '';
+      
+      // Apply temporary styles for PDF capture
+      element.style.background = '#ffffff';
+      element.style.padding = '20px';
+      if (element.parentElement) {
+        element.parentElement.style.background = '#ffffff';
+      }
 
+      // Scroll to element to ensure it's in view
+      element.scrollIntoView({ behavior: 'instant', block: 'start' });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      
+      // Wait longer for charts to fully render
+      await new Promise(resolve => setTimeout(resolve, 3000));
+      
       // Check if element has content
       if (!element.innerHTML || element.innerHTML.trim() === '') {
         alert('No content found to export. Please refresh the page and try again.');
         setGeneratingPDF(false);
         element.style.background = originalBg;
         element.style.padding = originalPadding;
+        if (element.parentElement) {
+          element.parentElement.style.background = originalParentBg;
+        }
         if (downloadBtn) {
           downloadBtn.style.display = originalDisplay;
         }
         return;
       }
 
-      // Capture the element as canvas with better options
+      // Capture the element as canvas with SVG support
       const canvas = await html2canvas(element, {
         scale: 2,
         useCORS: true,
-        logging: true, // Enable logging to debug
+        logging: false,
         backgroundColor: '#ffffff',
-        width: element.scrollWidth,
-        height: element.scrollHeight,
+        width: element.scrollWidth || element.offsetWidth,
+        height: element.scrollHeight || element.offsetHeight,
         scrollX: 0,
         scrollY: 0,
-        windowWidth: element.scrollWidth,
-        windowHeight: element.scrollHeight,
-        allowTaint: false,
-        foreignObjectRendering: false,
+        windowWidth: element.scrollWidth || window.innerWidth,
+        windowHeight: element.scrollHeight || window.innerHeight,
+        allowTaint: true,
+        removeContainer: false,
+        imageTimeout: 15000,
         onclone: (clonedDoc, element) => {
           // Ensure button is hidden in cloned document too
           const clonedBtn = clonedDoc.querySelector('.download-pdf-btn');
@@ -219,12 +239,18 @@ const CultureAssessment = ({ organizationData }) => {
             clonedBtn.style.display = 'none';
           }
           
-          // Ensure all SVG elements are visible
+          // Force all SVG elements to be visible and properly sized
           const svgs = clonedDoc.querySelectorAll('svg');
           svgs.forEach(svg => {
             svg.style.display = 'block';
             svg.style.visibility = 'visible';
             svg.style.opacity = '1';
+            svg.style.position = 'relative';
+            const rect = svg.getBoundingClientRect();
+            if (rect.width && rect.height) {
+              svg.setAttribute('width', rect.width.toString());
+              svg.setAttribute('height', rect.height.toString());
+            }
           });
           
           // Ensure canvas elements are visible
@@ -235,6 +261,13 @@ const CultureAssessment = ({ organizationData }) => {
           });
         }
       });
+
+      // Restore original styles
+      element.style.background = originalBg;
+      element.style.padding = originalPadding;
+      if (element.parentElement) {
+        element.parentElement.style.background = originalParentBg;
+      }
 
       // Restore original styles
       element.style.background = originalBg;
@@ -311,6 +344,16 @@ const CultureAssessment = ({ organizationData }) => {
       const downloadBtn = document.querySelector('.download-pdf-btn');
       if (downloadBtn) {
         downloadBtn.style.display = '';
+      }
+      
+      // Restore element styles
+      const element = document.getElementById('results-container');
+      if (element) {
+        element.style.background = '';
+        element.style.padding = '';
+        if (element.parentElement) {
+          element.parentElement.style.background = '';
+        }
       }
     }
   };
