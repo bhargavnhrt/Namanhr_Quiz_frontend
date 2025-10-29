@@ -744,6 +744,13 @@
   margin-top: 24px;
 }
 
+.score-index-text {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  margin: 0 0 16px 0;
+}
+
 .health-label {
   font-size: 2rem;
   font-weight: 700;
