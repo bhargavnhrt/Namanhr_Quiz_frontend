@@ -129,13 +129,13 @@ const OrganizationSetup = ({ onComplete }) => {
 
         <form onSubmit={handleSubmit} className="setup-form">
           <div className="form-group">
-            <label htmlFor="organizationName">Organization Name (Optional)</label>
+            <label htmlFor="organizationName">Company Name</label>
             <input
               type="text"
               id="organizationName"
               value={formData.organizationName}
               onChange={(e) => handleInputChange('organizationName', e.target.value)}
-              placeholder="Enter your organization name"
+              placeholder="Enter your company name"
               className="form-input"
             />
           </div>
