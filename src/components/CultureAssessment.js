@@ -248,6 +248,13 @@ const CultureAssessment = ({ organizationData }) => {
         color: cultureHealth.color,
         marginBottom: 10,
       },
+      scoreIndexText: {
+        fontSize: 18,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 10,
+        textAlign: 'center',
+      },
       healthInterpretation: {
         fontSize: 12,
         color: '#6b7280',
@@ -341,7 +348,8 @@ const CultureAssessment = ({ organizationData }) => {
             <View style={styles.scoreCircle}>
               <Text style={styles.scoreText}>{Math.round(result.cultureIndex)}</Text>
             </View>
-            <Text style={styles.healthLabel}>{cultureHealth.label}</Text>
+            <Text style={styles.scoreIndexText}>Your culture score index is {Math.round(result.cultureIndex)}%</Text>
+            <Text style={styles.healthLabel}>Assessment output for your organization is {cultureHealth.label}</Text>
             <Text style={styles.healthInterpretation}>{cultureHealth.interpretation}</Text>
           </View>
 
@@ -448,7 +456,8 @@ const CultureAssessment = ({ organizationData }) => {
               <span className="score-label-modern">%</span>
             </div>
             <div className="culture-health-modern" style={{ color: cultureHealth.color }}>
-              <h2 className="health-label">{cultureHealth.label}</h2>
+              <p className="score-index-text">Your culture score index is {Math.round(result.cultureIndex)}%</p>
+              <h2 className="health-label">Assessment output for your organization is {cultureHealth.label}</h2>
               <p className="health-interpretation">{cultureHealth.interpretation}</p>
             </div>
           </div>
