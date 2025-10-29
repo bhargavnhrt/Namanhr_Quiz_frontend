@@ -9,7 +9,10 @@ const Hero = () => {
   const [showOrganizationSetup, setShowOrganizationSetup] = useState(false);
 
   const handleStartAssessment = () => {
+    // Reset everything to start fresh
+    setShowAssessment(false);
     setShowOrganizationSetup(true);
+    setOrganizationData(null);
   };
 
   const handleOrganizationComplete = (data) => {
