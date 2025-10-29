@@ -176,7 +176,8 @@ const CultureAssessment = ({ organizationData }) => {
   const formatOrientationName = (orientation) => {
     return `${orientation} orientation`;
   };
-    if (score >= 85) return { label: 'Thriving', interpretation: 'Culture strongly supports strategy and results.', color: '#10b981' };
+
+  const getCultureHealthLabel = (score) => {
     if (score >= 70) return { label: 'Healthy', interpretation: 'Solid base, some areas to strengthen.', color: '#3b82f6' };
     if (score >= 55) return { label: 'Emerging', interpretation: 'Mixed culture signals; alignment needed.', color: '#f59e0b' };
     if (score >= 40) return { label: 'At-Risk', interpretation: 'Weak alignment; culture may hinder performance.', color: '#ef4444' };
