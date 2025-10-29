@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
 import './CultureAssessment.css';
+import '../styles.css';
 
 const CultureAssessment = ({ organizationData }) => {
   const [questions, setQuestions] = useState([]);
