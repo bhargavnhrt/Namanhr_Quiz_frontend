@@ -452,8 +452,7 @@ const CultureAssessment = ({ organizationData }) => {
               background: `linear-gradient(135deg, ${cultureHealth.color}, ${cultureHealth.color}dd)`,
               boxShadow: `0 8px 32px ${cultureHealth.color}40`
             }}>
-              <span className="score-value-modern">{Math.round(result.cultureIndex)}</span>
-              <span className="score-label-modern">%</span>
+              <span className="score-value-modern">{Math.round(result.cultureIndex)}<span className="score-label-modern">%</span></span>
             </div>
             <div className="culture-health-modern" style={{ color: cultureHealth.color }}>
               <p className="score-index-text">Your culture score index is {Math.round(result.cultureIndex)}%</p>
