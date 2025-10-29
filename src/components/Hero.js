@@ -1,26 +1,17 @@
 import React, { useState } from 'react';
 import './Hero.css';
-import OrganizationSetup from './OrganizationSetup';
 import CultureAssessment from './CultureAssessment';
 
 const Hero = () => {
   const [showAssessment, setShowAssessment] = useState(false);
   const [organizationData, setOrganizationData] = useState(null);
-  const [showOrganizationSetup, setShowOrganizationSetup] = useState(false);
 
   const handleStartAssessment = () => {
-    setShowOrganizationSetup(true);
-  };
-
-  const handleOrganizationComplete = (data) => {
-    setOrganizationData(data);
-    setShowOrganizationSetup(false);
     setShowAssessment(true);
   };
 
   const handleBackToHome = () => {
     setShowAssessment(false);
-    setShowOrganizationSetup(false);
     setOrganizationData(null);
   };
 
@@ -89,18 +80,6 @@ const Hero = () => {
             </div>
           </div>
         </div>
-        
-        {/* Organization Setup */}
-        {showOrganizationSetup && (
-          <div className="assessment-section">
-            <div className="assessment-header">
-              <button onClick={handleBackToHome} className="close-btn">×</button>
-            </div>
-            <div className="assessment-content">
-              <OrganizationSetup onComplete={handleOrganizationComplete} />
-            </div>
-          </div>
-        )}
         
         {/* Culture Assessment */}
         {showAssessment && (
