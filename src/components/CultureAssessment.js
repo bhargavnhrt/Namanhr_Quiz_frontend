@@ -280,9 +280,9 @@ const CultureAssessment = ({ organizationData }) => {
                       <GaugeChart
                         id={`gauge-${orientation}`}
                         percent={normalizedScore}
-                        arcPadding={0.02}
-                        arcWidth={0.3}
-                        cornerRadius={3}
+                        arcPadding={0.01}
+                        arcWidth={0.25}
+                        cornerRadius={2}
                         colors={['#ef4444', '#f59e0b', '#10b981']}
                         needleColor="#6b7280"
                         needleBaseColor="#6b7280"
@@ -291,6 +291,7 @@ const CultureAssessment = ({ organizationData }) => {
                         animate={true}
                         animationDuration={2000}
                         formatTextValue={(value) => `${Math.round(score)}%`}
+                        style={{ width: '100%', maxWidth: '100%' }}
                       />
                     </div>
                   </div>

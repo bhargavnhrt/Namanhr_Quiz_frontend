@@ -692,20 +692,26 @@
 /* Speedometers Grid */
 .speedometers-grid {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
   margin-top: 24px;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .speedometer-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(249, 249, 255, 0.9) 100%);
-  border-radius: 20px;
-  padding: 24px 16px;
+  border-radius: 16px;
+  padding: 12px 6px;
   border: 1px solid rgba(156, 77, 244, 0.15);
   box-shadow: 0 8px 24px rgba(156, 77, 244, 0.08);
   backdrop-filter: blur(10px);
   transition: all 0.3s ease;
   text-align: center;
+  min-width: 0;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 .speedometer-card:hover {
@@ -715,24 +721,43 @@
 }
 
 .speedometer-title {
-  font-size: 1rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   color: #111827;
-  margin: 0 0 16px 0;
+  margin: 0 0 10px 0;
   letter-spacing: -0.01em;
+  line-height: 1.2;
+  padding: 0 4px;
 }
 
 .speedometer-container {
   width: 100%;
-  height: 180px;
+  height: 140px;
   display: flex;
   align-items: center;
   justify-content: center;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.speedometer-container svg {
+  max-width: 100%;
+  height: auto;
+  width: 100%;
 }
 
 /* Orientations Section */
 .orientations-section {
   animation: fadeInUp 0.6s ease-out 0.7s both;
+  width: 100%;
+  overflow: hidden;
+}
+
+.orientations-section h3 {
+  margin-bottom: 20px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: #111827;
 }
 
 .orientations-grid {
