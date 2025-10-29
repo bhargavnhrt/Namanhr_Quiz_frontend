@@ -206,184 +206,265 @@ const CultureAssessment = ({ organizationData }) => {
       page: {
         flexDirection: 'column',
         backgroundColor: '#ffffff',
-        padding: 40,
+        padding: 0,
         fontFamily: 'Helvetica',
       },
       header: {
-        marginBottom: 30,
-        textAlign: 'center',
+        backgroundColor: '#9C4DF4',
+        padding: 30,
+        paddingBottom: 40,
+        marginBottom: 0,
+      },
+      headerContent: {
+        alignItems: 'center',
       },
       title: {
-        fontSize: 28,
+        fontSize: 32,
         fontWeight: 'bold',
-        color: '#9C4DF4',
-        marginBottom: 10,
+        color: '#ffffff',
+        marginBottom: 8,
+        textAlign: 'center',
       },
       subtitle: {
         fontSize: 14,
-        color: '#6b7280',
-        marginBottom: 30,
+        color: '#ffffff',
+        opacity: 0.9,
+        marginBottom: 0,
+        textAlign: 'center',
+      },
+      content: {
+        padding: 40,
+        paddingTop: 30,
       },
       scoreSection: {
-        marginBottom: 30,
+        marginBottom: 35,
         alignItems: 'center',
+        paddingVertical: 25,
+        backgroundColor: '#f9fafb',
+        borderRadius: 12,
+        borderWidth: 2,
+        borderColor: '#e5e7eb',
       },
       scoreCircle: {
-        width: 120,
-        height: 120,
-        borderRadius: 60,
+        width: 140,
+        height: 140,
+        borderRadius: 70,
         backgroundColor: cultureHealth.color,
         justifyContent: 'center',
         alignItems: 'center',
-        marginBottom: 15,
+        marginBottom: 20,
+        borderWidth: 4,
+        borderColor: '#ffffff',
       },
       scoreText: {
-        fontSize: 48,
+        fontSize: 52,
         fontWeight: 'bold',
         color: '#ffffff',
       },
-      healthLabel: {
-        fontSize: 24,
-        fontWeight: 'bold',
-        color: cultureHealth.color,
-        marginBottom: 10,
-      },
       scoreIndexText: {
-        fontSize: 18,
+        fontSize: 20,
         fontWeight: 'bold',
         color: '#111827',
-        marginBottom: 10,
+        marginBottom: 8,
+        textAlign: 'center',
+      },
+      healthLabel: {
+        fontSize: 26,
+        fontWeight: 'bold',
+        color: cultureHealth.color,
+        marginBottom: 12,
         textAlign: 'center',
       },
       healthInterpretation: {
-        fontSize: 12,
+        fontSize: 13,
         color: '#6b7280',
         textAlign: 'center',
+        paddingHorizontal: 20,
+        lineHeight: 1.6,
       },
       insightsSection: {
-        marginBottom: 25,
+        marginBottom: 30,
         flexDirection: 'row',
         justifyContent: 'space-between',
+        gap: 15,
       },
       insightCard: {
         width: '48%',
-        padding: 15,
-        backgroundColor: '#f9fafb',
-        borderRadius: 8,
+        padding: 20,
+        backgroundColor: '#ffffff',
+        borderRadius: 12,
+        borderWidth: 2,
+        borderColor: '#e5e7eb',
+      },
+      insightCardStrength: {
+        borderLeftWidth: 5,
+        borderLeftColor: '#10b981',
+      },
+      insightCardOpportunity: {
+        borderLeftWidth: 5,
+        borderLeftColor: '#f59e0b',
       },
       insightLabel: {
-        fontSize: 10,
+        fontSize: 11,
         color: '#6b7280',
-        marginBottom: 5,
+        marginBottom: 8,
+        textTransform: 'uppercase',
+        letterSpacing: 1,
+        fontWeight: 'bold',
       },
       insightTitle: {
-        fontSize: 16,
+        fontSize: 17,
         fontWeight: 'bold',
         color: '#111827',
-        marginBottom: 5,
+        marginBottom: 10,
+        lineHeight: 1.4,
       },
       insightScore: {
-        fontSize: 24,
+        fontSize: 28,
         fontWeight: 'bold',
         color: '#9C4DF4',
       },
       interpretationSection: {
-        marginBottom: 25,
-        padding: 20,
+        marginBottom: 30,
+        padding: 25,
         backgroundColor: '#f9fafb',
-        borderRadius: 8,
+        borderRadius: 12,
+        borderLeftWidth: 5,
+        borderLeftColor: '#9C4DF4',
       },
       sectionTitle: {
-        fontSize: 18,
+        fontSize: 20,
         fontWeight: 'bold',
         color: '#111827',
-        marginBottom: 10,
+        marginBottom: 15,
       },
       interpretationText: {
-        fontSize: 12,
+        fontSize: 13,
         color: '#374151',
-        lineHeight: 1.6,
+        lineHeight: 1.8,
       },
       scoresSection: {
-        marginBottom: 25,
+        marginBottom: 30,
+        backgroundColor: '#ffffff',
+        borderRadius: 12,
+        borderWidth: 2,
+        borderColor: '#e5e7eb',
+        padding: 20,
+      },
+      scoresTitle: {
+        fontSize: 20,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 18,
+        paddingBottom: 12,
+        borderBottomWidth: 2,
+        borderBottomColor: '#e5e7eb',
       },
       scoreRow: {
         flexDirection: 'row',
         justifyContent: 'space-between',
         alignItems: 'center',
-        paddingVertical: 10,
+        paddingVertical: 12,
         borderBottomWidth: 1,
-        borderBottomColor: '#e5e7eb',
+        borderBottomColor: '#f3f4f6',
       },
       scoreLabel: {
-        fontSize: 14,
+        fontSize: 15,
         color: '#111827',
-        fontWeight: 'bold',
+        fontWeight: '600',
+        flex: 1,
       },
       scoreValue: {
-        fontSize: 16,
+        fontSize: 18,
         color: '#9C4DF4',
         fontWeight: 'bold',
+        width: 60,
+        textAlign: 'right',
       },
       footer: {
         marginTop: 'auto',
-        paddingTop: 20,
-        borderTopWidth: 1,
+        paddingTop: 25,
+        paddingHorizontal: 40,
+        paddingBottom: 30,
+        borderTopWidth: 2,
         borderTopColor: '#e5e7eb',
-        fontSize: 10,
+        backgroundColor: '#f9fafb',
+      },
+      footerText: {
+        fontSize: 11,
         color: '#6b7280',
         textAlign: 'center',
+        marginBottom: 5,
+      },
+      divider: {
+        height: 1,
+        backgroundColor: '#e5e7eb',
+        marginVertical: 20,
       },
     });
 
     return (
       <Document>
         <Page size="A4" style={styles.page}>
+          {/* Header with Purple Background */}
           <View style={styles.header}>
-            <Text style={styles.title}>Culture Health Assessment Report</Text>
-            <Text style={styles.subtitle}>Assessment Completed: {new Date().toLocaleDateString()}</Text>
-          </View>
-
-          <View style={styles.scoreSection}>
-            <View style={styles.scoreCircle}>
-              <Text style={styles.scoreText}>{Math.round(result.cultureIndex)}</Text>
-            </View>
-            <Text style={styles.scoreIndexText}>Your culture score index is {Math.round(result.cultureIndex)}%</Text>
-            <Text style={styles.healthLabel}>Assessment output for your organization is {cultureHealth.label}</Text>
-            <Text style={styles.healthInterpretation}>{cultureHealth.interpretation}</Text>
-          </View>
-
-          <View style={styles.insightsSection}>
-            <View style={styles.insightCard}>
-              <Text style={styles.insightLabel}>Top Strength</Text>
-              <Text style={styles.insightTitle}>{formatOrientationName(result.topStrength.orientation)}</Text>
-              <Text style={styles.insightScore}>{Math.round(result.topStrength.score)}%</Text>
-            </View>
-            <View style={styles.insightCard}>
-              <Text style={styles.insightLabel}>Key Opportunity</Text>
-              <Text style={styles.insightTitle}>{formatOrientationName(result.keyImprovement.orientation)}</Text>
-              <Text style={styles.insightScore}>{Math.round(result.keyImprovement.score)}%</Text>
+            <View style={styles.headerContent}>
+              <Text style={styles.title}>Culture Health Assessment Report</Text>
+              <Text style={styles.subtitle}>Assessment Completed: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</Text>
+              {result.organizationName && (
+                <Text style={styles.subtitle}>Organization: {result.organizationName}</Text>
+              )}
             </View>
           </View>
 
-          <View style={styles.interpretationSection}>
-            <Text style={styles.sectionTitle}>What This Means</Text>
-            <Text style={styles.interpretationText}>{interpretation}</Text>
-          </View>
-
-          <View style={styles.scoresSection}>
-            <Text style={styles.sectionTitle}>Detailed Scores</Text>
-            {Object.entries(result.scores).map(([orientation, score]) => (
-              <View key={orientation} style={styles.scoreRow}>
-                <Text style={styles.scoreLabel}>{formatOrientationName(orientation)}</Text>
-                <Text style={styles.scoreValue}>{Math.round(score)}%</Text>
+          {/* Content Section */}
+          <View style={styles.content}>
+            {/* Score Card */}
+            <View style={styles.scoreSection}>
+              <View style={styles.scoreCircle}>
+                <Text style={styles.scoreText}>{Math.round(result.cultureIndex)}</Text>
               </View>
-            ))}
+              <Text style={styles.scoreIndexText}>Your culture score index is {Math.round(result.cultureIndex)}%</Text>
+              <Text style={styles.healthLabel}>Assessment output for your organization is {cultureHealth.label}</Text>
+              <Text style={styles.healthInterpretation}>{cultureHealth.interpretation}</Text>
+            </View>
+
+            {/* Insights Cards */}
+            <View style={styles.insightsSection}>
+              <View style={[styles.insightCard, styles.insightCardStrength]}>
+                <Text style={styles.insightLabel}>Top Strength</Text>
+                <Text style={styles.insightTitle}>{formatOrientationName(result.topStrength.orientation)}</Text>
+                <Text style={styles.insightScore}>{Math.round(result.topStrength.score)}%</Text>
+              </View>
+              <View style={[styles.insightCard, styles.insightCardOpportunity]}>
+                <Text style={styles.insightLabel}>Key Opportunity</Text>
+                <Text style={styles.insightTitle}>{formatOrientationName(result.keyImprovement.orientation)}</Text>
+                <Text style={styles.insightScore}>{Math.round(result.keyImprovement.score)}%</Text>
+              </View>
+            </View>
+
+            {/* Interpretation */}
+            <View style={styles.interpretationSection}>
+              <Text style={styles.sectionTitle}>What This Means</Text>
+              <Text style={styles.interpretationText}>{interpretation}</Text>
+            </View>
+
+            {/* Detailed Scores */}
+            <View style={styles.scoresSection}>
+              <Text style={styles.scoresTitle}>Detailed Scores</Text>
+              {Object.entries(result.scores).map(([orientation, score]) => (
+                <View key={orientation} style={styles.scoreRow}>
+                  <Text style={styles.scoreLabel}>{formatOrientationName(orientation)}</Text>
+                  <Text style={styles.scoreValue}>{Math.round(score)}%</Text>
+                </View>
+              ))}
+            </View>
           </View>
 
+          {/* Footer */}
           <View style={styles.footer}>
-            <Text>Generated by Culture Health Check Assessment</Text>
-            {result.organizationName && <Text>Organization: {result.organizationName}</Text>}
+            <Text style={styles.footerText}>Generated by Culture Health Check Assessment</Text>
+            <Text style={styles.footerText}>© {new Date().getFullYear()} Enculture. All rights reserved.</Text>
           </View>
         </Page>
       </Document>
