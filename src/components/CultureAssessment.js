@@ -286,6 +286,7 @@ const CultureAssessment = ({ organizationData }) => {
   return (
     <div className="culture-assessment">
       <div className="assessment-intro">
+        <h2 className="intro-heading">Let's Assess Your Culture</h2>
         <p className="intro-text">
           Help us understand your organization's culture by rating each statement. 
           Your honest responses will provide valuable insights into your workplace dynamics and opportunities for growth.

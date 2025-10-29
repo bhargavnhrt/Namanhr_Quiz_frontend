@@ -109,6 +109,14 @@
   border-left: 4px solid #111827;
 }
 
+.intro-heading {
+  margin: 0 0 12px 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #111827;
+  letter-spacing: -0.015em;
+}
+
 .intro-text {
   margin: 0;
   font-size: 0.9375rem;
