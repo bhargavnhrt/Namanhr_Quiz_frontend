@@ -6,6 +6,7 @@ const OrganizationSetup = ({ onComplete }) => {
     organizationName: '',
     industry: '',
     companySize: '',
+    role: '',
     maturityStage: ''
   });
   const [maturityStages, setMaturityStages] = useState([]);
@@ -19,6 +20,14 @@ const OrganizationSetup = ({ onComplete }) => {
     '10,000 to 25,000',
     '25,000 to 1,00,000',
     '1,00,000 and above'
+  ];
+
+  const roles = [
+    'CEO/CXO/Founder',
+    'Human Resources',
+    'Managing Managers',
+    'People Manager',
+    'Individual Contributor'
   ];
 
   const industries = [
@@ -177,6 +186,21 @@ const OrganizationSetup = ({ onComplete }) => {
               <option value="">Select company size</option>
               {companySizes.map(size => (
                 <option key={size} value={size}>{size}</option>
+              ))}
+            </select>
+          </div>
+
+          <div className="form-group">
+            <label htmlFor="role">Your Role</label>
+            <select
+              id="role"
+              value={formData.role}
+              onChange={(e) => handleInputChange('role', e.target.value)}
+              className="form-select"
+            >
+              <option value="">Select your role</option>
+              {roles.map(role => (
+                <option key={role} value={role}>{role}</option>
               ))}
             </select>
           </div>
