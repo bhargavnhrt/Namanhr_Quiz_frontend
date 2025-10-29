@@ -97,7 +97,9 @@ const Hero = () => {
               <h2>Organization Setup</h2>
               <button onClick={handleBackToHome} className="close-btn">×</button>
             </div>
-            <OrganizationSetup onComplete={handleOrganizationComplete} />
+            <div className="assessment-content">
+              <OrganizationSetup onComplete={handleOrganizationComplete} />
+            </div>
           </div>
         )}
         
@@ -108,7 +110,9 @@ const Hero = () => {
               <h2>Culture Assessment</h2>
               <button onClick={handleBackToHome} className="close-btn">×</button>
             </div>
-            <CultureAssessment organizationData={organizationData} />
+            <div className="assessment-content">
+              <CultureAssessment organizationData={organizationData} />
+            </div>
           </div>
         )}
       </div>
