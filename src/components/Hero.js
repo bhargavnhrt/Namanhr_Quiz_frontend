@@ -50,6 +50,8 @@ const Hero = () => {
               </button>
               <a href="#about" className="btn btn-secondary">Learn More</a>
             </div>
+
+          
           </div>
           <div className="hero-visual">
             <div className="hero-card card-purple">
@@ -104,7 +106,7 @@ const Hero = () => {
             </div>
           </div>
         )}
-        
+
         {/* Culture Assessment */}
         {showAssessment && (
           <div className="assessment-section">

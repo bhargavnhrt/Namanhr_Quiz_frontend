@@ -14,6 +14,18 @@ const OrganizationSetup = ({ onComplete }) => {
   useEffect(() => {
     if (emailInputRef.current) {
       emailInputRef.current.focus();
+      // Ensure the focused input is visible on mobile viewports
+      // Delay to allow layout/keyboard adjustments on mobile browsers
+      setTimeout(() => {
+        try {
+          emailInputRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } catch (_) {
+          // Fallback: manual scroll
+          const rect = emailInputRef.current.getBoundingClientRect();
+          const absoluteTop = window.pageYOffset + rect.top - 80;
+          window.scrollTo({ top: absoluteTop, behavior: 'smooth' });
+        }
+      }, 50);
     }
   }, []);
 
