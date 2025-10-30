@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import './OrganizationSetup.css';
 
 const OrganizationSetup = ({ onComplete }) => {
+  const emailInputRef = useRef(null);
   const [formData, setFormData] = useState({
     organizationName: '',
     industry: '',
@@ -9,6 +10,12 @@ const OrganizationSetup = ({ onComplete }) => {
     role: '',
     email: ''
   });
+
+  useEffect(() => {
+    if (emailInputRef.current) {
+      emailInputRef.current.focus();
+    }
+  }, []);
 
   const companySizes = [
     'Up to 100',
@@ -88,6 +95,7 @@ const OrganizationSetup = ({ onComplete }) => {
             <input
               type="email"
               id="email"
+            ref={emailInputRef}
               value={formData.email}
               onChange={(e) => handleInputChange('email', e.target.value)}
               placeholder="Enter your email address"

@@ -14,9 +14,7 @@ const Header = () => {
             </Link>
           </div>
           <nav className="nav">
-            <Link to="/" className="nav-link">Home</Link>
-            <Link to="/culture-assessment" className="nav-link">Culture Assessment</Link>
-            <Link to="/admin" className="nav-link">Admin</Link>
+            {/* Navigation links removed as requested */}
           </nav>
         </div>
       </div>
