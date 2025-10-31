@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ResponsiveRadar } from '@nivo/radar';
 import GaugeChart from 'react-gauge-chart';
 import { PDFDownloadLink, Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
@@ -21,11 +21,49 @@ const CultureAssessment = ({ organizationData }) => {
 
   const questionsPerPage = 2;
   const totalPages = Math.ceil(questions.length / questionsPerPage); // Pages for culture questions only
+  const previousPageRef = useRef(0);
+  const wasAnsweredBeforeRef = useRef(new Set());
   
   useEffect(() => {
     fetchQuestions();
     fetchMaturityStages();
   }, []);
+
+  // Auto-advance to next page when both questions on current page are answered
+  useEffect(() => {
+    // Only auto-advance if we're on a culture questions page (not page 0) and moving forward
+    if (currentPage > 0 && currentPage < totalPages && questions.length > 0) {
+      const startIndex = (currentPage - 1) * questionsPerPage;
+      const endIndex = startIndex + questionsPerPage;
+      const currentQuestions = questions.slice(startIndex, endIndex);
+      const allAnswered = currentQuestions.every(q => responses[q.id] !== undefined);
+      
+      // Check if we're moving forward (not backward)
+      const isMovingForward = currentPage > previousPageRef.current;
+      // Check if this page was already answered before we arrived
+      const pageKey = `page-${currentPage}`;
+      const wasAlreadyAnswered = wasAnsweredBeforeRef.current.has(pageKey);
+      
+      // Only auto-advance if: all answered, moving forward, and wasn't already answered
+      if (allAnswered && currentQuestions.length > 0 && isMovingForward && !wasAlreadyAnswered) {
+        wasAnsweredBeforeRef.current.add(pageKey);
+        // Delay to allow user to see their selection before transitioning
+        const timer = setTimeout(() => {
+          if (currentPage < totalPages) {
+            setCurrentPage(prev => prev + 1);
+          }
+        }, 1000);
+        
+        return () => clearTimeout(timer);
+      } else if (allAnswered && !wasAlreadyAnswered) {
+        // Mark as answered even if we're not auto-advancing
+        wasAnsweredBeforeRef.current.add(pageKey);
+      }
+      
+      // Update previous page reference
+      previousPageRef.current = currentPage;
+    }
+  }, [responses, currentPage, totalPages, questions, questionsPerPage]);
 
   const fetchMaturityStages = async () => {
     try {
@@ -83,12 +121,8 @@ const CultureAssessment = ({ organizationData }) => {
       
       if (data.success) {
         setQuestions(data.data);
-        // Initialize all questions with default value of 5
-        const defaultResponses = {};
-        data.data.forEach(question => {
-          defaultResponses[question.id] = 5;
-        });
-        setResponses(defaultResponses);
+        // Initialize with empty responses (no default value)
+        setResponses({});
       } else {
         console.error('Failed to fetch questions:', data.message);
       }
@@ -749,20 +783,17 @@ const CultureAssessment = ({ organizationData }) => {
                   <span>Strongly Agree</span>
                 </div>
                 
-                <div className="rating-slider-container">
-                  <input
-                    type="range"
-                    min="1"
-                    max="10"
-                    value={responses[question.id] || 5}
-                    onChange={(e) => handleScoreChange(question.id, parseInt(e.target.value))}
-                    className="rating-slider"
-                  />
-                  <div className="slider-labels">
-                    <span>1</span>
-                    <span className="slider-value">{responses[question.id] || 5}</span>
-                    <span>10</span>
-                  </div>
+                <div className="rating-numbers-container">
+                  {[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(num => (
+                    <button
+                      key={num}
+                      type="button"
+                      className={`rating-number ${responses[question.id] === num ? 'selected' : ''}`}
+                      onClick={() => handleScoreChange(question.id, num)}
+                    >
+                      {num}
+                    </button>
+                  ))}
                 </div>
               </div>
             </div>
