@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { ResponsiveRadar } from '@nivo/radar';
 import GaugeChart from 'react-gauge-chart';
 import { PDFDownloadLink, Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
+import { toPng } from 'html-to-image';
 import logoImage from '../Assets/Logo.png';
 import { getApiBaseUrl } from '../config/api';
 import './CultureAssessment.css';
@@ -18,6 +19,7 @@ const CultureAssessment = ({ organizationData }) => {
   const [completed, setCompleted] = useState(false);
   const [result, setResult] = useState(null);
   const [sessionId] = useState(() => `session_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`);
+  const [chartImages, setChartImages] = useState({ radar: null, gauges: {} });
 
   const questionsPerPage = 2;
   const totalPages = Math.ceil(questions.length / questionsPerPage); // Pages for culture questions only
@@ -64,6 +66,54 @@ const CultureAssessment = ({ organizationData }) => {
       previousPageRef.current = currentPage;
     }
   }, [responses, currentPage, totalPages, questions, questionsPerPage]);
+
+  // Capture charts as images when result is available
+  useEffect(() => {
+    if (completed && result) {
+      const captureCharts = async () => {
+        try {
+          // Wait a bit for charts to fully render
+          await new Promise(resolve => setTimeout(resolve, 1500));
+          
+          // Capture radar chart
+          const radarElement = document.getElementById('radar-chart-container');
+          if (radarElement) {
+            const radarImg = await toPng(radarElement, {
+              quality: 1.0,
+              pixelRatio: 2,
+              backgroundColor: '#ffffff'
+            });
+            setChartImages(prev => ({ ...prev, radar: radarImg }));
+          }
+
+          // Capture each gauge chart
+          if (result && result.scores) {
+            const gaugeImages = {};
+            for (const orientation of Object.keys(result.scores)) {
+              const gaugeElement = document.getElementById(`gauge-chart-container-${orientation}`);
+              if (gaugeElement) {
+                try {
+                  const gaugeImg = await toPng(gaugeElement, {
+                    quality: 1.0,
+                    pixelRatio: 2,
+                    backgroundColor: '#ffffff'
+                  });
+                  gaugeImages[orientation] = gaugeImg;
+                } catch (err) {
+                  console.warn(`Failed to capture gauge chart for ${orientation}:`, err);
+                }
+              }
+            }
+            setChartImages(prev => ({ ...prev, gauges: gaugeImages }));
+          }
+        } catch (error) {
+          console.error('Error capturing charts:', error);
+        }
+      };
+
+      captureCharts();
+    }
+  }, [completed, result]);
 
   const fetchMaturityStages = async () => {
     try {
@@ -243,7 +293,7 @@ const CultureAssessment = ({ organizationData }) => {
   };
 
   // PDF Document Component
-  const PDFDocument = ({ result, cultureHealth, interpretation }) => {
+  const PDFDocument = ({ result, cultureHealth, interpretation, chartImages }) => {
     const styles = StyleSheet.create({
       page: {
         flexDirection: 'column',
@@ -454,6 +504,47 @@ const CultureAssessment = ({ organizationData }) => {
         backgroundColor: '#e5e7eb',
         marginVertical: 15,
       },
+      chartSection: {
+        marginBottom: 18,
+        alignItems: 'center',
+      },
+      chartTitle: {
+        fontSize: 12,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 10,
+        textAlign: 'center',
+      },
+      chartImage: {
+        width: '100%',
+        maxWidth: 500,
+        height: 'auto',
+        marginBottom: 12,
+      },
+      gaugeGrid: {
+        flexDirection: 'row',
+        flexWrap: 'wrap',
+        justifyContent: 'space-between',
+        gap: 8,
+        marginTop: 10,
+      },
+      gaugeCard: {
+        width: '48%',
+        marginBottom: 12,
+        alignItems: 'center',
+      },
+      gaugeTitle: {
+        fontSize: 9,
+        fontWeight: '600',
+        color: '#111827',
+        marginBottom: 6,
+        textAlign: 'center',
+      },
+      gaugeImage: {
+        width: '100%',
+        maxWidth: 150,
+        height: 'auto',
+      },
     });
 
     return (
@@ -505,6 +596,25 @@ const CultureAssessment = ({ organizationData }) => {
               <Text style={styles.interpretationText}>{interpretation}</Text>
             </View>
 
+            {/* Radar Chart */}
+            {chartImages && chartImages.radar && (
+              <View style={styles.chartSection}>
+                <Text style={styles.chartTitle}>Culture Orientation Breakdown</Text>
+                <Image src={chartImages.radar} style={styles.chartImage} />
+              </View>
+            )}
+          </View>
+
+          {/* Footer for first page */}
+          <View style={styles.footer}>
+            <Text style={styles.footerText}>Generated by Culture Health Check Assessment</Text>
+            <Text style={styles.footerText}>© {new Date().getFullYear()} Enculture. All rights reserved.</Text>
+          </View>
+        </Page>
+
+        {/* Second Page - Detailed Scores and Gauge Charts */}
+        <Page size="A4" style={styles.page}>
+          <View style={styles.content}>
             {/* Detailed Scores */}
             <View style={styles.scoresSection}>
               <Text style={styles.scoresTitle}>Detailed Scores</Text>
@@ -515,9 +625,26 @@ const CultureAssessment = ({ organizationData }) => {
                 </View>
               ))}
             </View>
+
+            {/* Gauge Charts */}
+            {chartImages && chartImages.gauges && Object.keys(chartImages.gauges).length > 0 && (
+              <View style={styles.chartSection}>
+                <Text style={styles.chartTitle}>Orientation Score Visualization</Text>
+                <View style={styles.gaugeGrid}>
+                  {Object.entries(result.scores).map(([orientation, score]) => (
+                    chartImages.gauges[orientation] && (
+                      <View key={orientation} style={styles.gaugeCard}>
+                        <Text style={styles.gaugeTitle}>{formatOrientationName(orientation)}</Text>
+                        <Image src={chartImages.gauges[orientation]} style={styles.gaugeImage} />
+                      </View>
+                    )
+                  ))}
+                </View>
+              </View>
+            )}
           </View>
 
-          {/* Footer */}
+          {/* Footer for second page */}
           <View style={styles.footer}>
             <Text style={styles.footerText}>Generated by Culture Health Check Assessment</Text>
             <Text style={styles.footerText}>© {new Date().getFullYear()} Enculture. All rights reserved.</Text>
@@ -575,7 +702,7 @@ const CultureAssessment = ({ organizationData }) => {
             <h1 className="results-title">Assessment Complete!</h1>
             <p className="results-subtitle">Here's your culture health snapshot</p>
             <PDFDownloadLink
-              document={<PDFDocument result={result} cultureHealth={cultureHealth} interpretation={interpretation} />}
+              document={<PDFDocument result={result} cultureHealth={cultureHealth} interpretation={interpretation} chartImages={chartImages} />}
               fileName={`Culture_Health_Report_${result.organizationName ? result.organizationName.replace(/\s+/g, '_') : 'CultureAssessment'}_${new Date().toISOString().split('T')[0]}.pdf`}
               className="download-pdf-btn"
             >
@@ -627,7 +754,7 @@ const CultureAssessment = ({ organizationData }) => {
           {/* Radar Chart */}
           <div className="radar-section-modern">
             <h3 className="section-title">Culture Orientation Breakdown</h3>
-            <div className="radar-container-modern">
+            <div id="radar-chart-container" className="radar-container-modern">
               <ResponsiveRadar
                 data={Object.entries(result.scores).map(([orientation, score]) => ({
                   orientation: formatOrientationName(orientation),
@@ -694,7 +821,7 @@ const CultureAssessment = ({ organizationData }) => {
                 return (
                   <div key={orientation} className="speedometer-card">
                     <h4 className="speedometer-title">{formatOrientationName(orientation)}</h4>
-                    <div className="speedometer-container">
+                    <div id={`gauge-chart-container-${orientation}`} className="speedometer-container">
                       <GaugeChart
                         id={`gauge-${orientation}`}
                         percent={normalizedScore}
