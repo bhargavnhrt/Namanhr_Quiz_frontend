@@ -470,6 +470,21 @@
   background: linear-gradient(90deg, transparent, rgba(156, 77, 244, 0.2), transparent);
 }
 
+.assessment-content :nth-child(2) div{
+  position: relative;
+  top: 1px;
+}
+
+.assessment-content :nth-child(4) div{
+  position: relative;
+  top: 1px;
+}
+
+.assessment-content :nth-child(5) div{
+  position: relative;
+  top: 1px;
+}
+
 /* Enhanced mobile responsiveness */
 @media (max-width: 768px) {
   .assessment-section {
