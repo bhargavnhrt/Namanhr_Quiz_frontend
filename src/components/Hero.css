@@ -471,6 +471,10 @@
 }
 
 .assessment-content :nth-child(2) div{
+  text-align: unset !important;
+}
+
+.assessment-content :nth-child(2) div{
   position: relative;
   top: 1px;
 }
