@@ -3,6 +3,7 @@ import { ResponsiveRadar } from '@nivo/radar';
 import GaugeChart from 'react-gauge-chart';
 import { PDFDownloadLink, Document, Page, Text, View, StyleSheet, Image } from '@react-pdf/renderer';
 import logoImage from '../Assets/Logo.png';
+import { getApiBaseUrl } from '../config/api';
 import './CultureAssessment.css';
 
 const CultureAssessment = ({ organizationData }) => {
@@ -20,12 +21,6 @@ const CultureAssessment = ({ organizationData }) => {
 
   const questionsPerPage = 2;
   const totalPages = Math.ceil(questions.length / questionsPerPage); // Pages for culture questions only
-  
-  // Get base API URL (without /api suffix)
-  // REACT_APP_API_URL should be set to the base URL only (e.g., https://naman-assessment-backend.vercel.app)
-  const getApiBaseUrl = () => {
-    return (process.env.REACT_APP_API_URL || 'http://localhost:3000').replace(/\/+$/, '');
-  };
   
   useEffect(() => {
     fetchQuestions();

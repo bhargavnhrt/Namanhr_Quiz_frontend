@@ -1,8 +1,8 @@
 import axios from 'axios';
+import { getApiUrl } from '../config/api';
 
-// REACT_APP_API_URL should be the base URL without /api (e.g., http://localhost:3000)
-// We add /api to all endpoints in this file
-const API_BASE_URL = (process.env.REACT_APP_API_URL || 'http://localhost:3000').replace(/\/+$/, '') + '/api';
+// Get API base URL from config (loads from .env file)
+const API_BASE_URL = getApiUrl();
 
 // Create axios instance with default config
 const apiClient = axios.create({

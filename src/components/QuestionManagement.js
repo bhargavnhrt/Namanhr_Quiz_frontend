@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import './QuestionManagement.css';
 import { questionAPI } from '../services/api';
+import { getApiUrl } from '../config/api';
 
 const QuestionManagement = () => {
   const [questions, setQuestions] = useState([]);
@@ -103,14 +104,14 @@ const QuestionManagement = () => {
       let response;
       if (editingQuestion) {
         // Update existing question
-        response = await fetch(`http://localhost:5001/api/questions/${editingQuestion._id}`, {
+        response = await fetch(`${getApiUrl()}/questions/${editingQuestion._id}`, {
           method: 'PUT',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(submitData)
         });
       } else {
         // Create new question
-        response = await fetch('http://localhost:5001/api/questions', {
+        response = await fetch(`${getApiUrl()}/questions`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ...submitData, createdBy: 'admin' })
@@ -133,7 +134,7 @@ const QuestionManagement = () => {
   const handleDelete = async (questionId, questionTitle) => {
     if (window.confirm(`Are you sure you want to delete: "${questionTitle}"?`)) {
       try {
-        const response = await fetch(`http://localhost:5001/api/questions/${questionId}`, {
+        const response = await fetch(`${getApiUrl()}/questions/${questionId}`, {
           method: 'DELETE',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ updatedBy: 'admin' })
