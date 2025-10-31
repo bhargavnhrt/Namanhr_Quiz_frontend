@@ -197,7 +197,7 @@
 
 .option-label {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   padding: 20px 24px;
   border: 2px solid #f0f0f0;
   border-radius: 12px;
@@ -206,6 +206,7 @@
   background: white;
   position: relative;
   overflow: hidden;
+  min-height: 60px;
 }
 
 .option-label::before {
@@ -229,10 +230,12 @@
 
 .option-label input[type="radio"] {
   margin-right: 16px;
+  margin-top: 2px;
   width: 20px;
   height: 20px;
   accent-color: var(--color-primary);
   flex-shrink: 0;
+  align-self: flex-start;
 }
 
 .option-label input[type="radio"]:checked + .option-content .option-text {
@@ -252,13 +255,21 @@
 
 .option-content {
   flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 2px;
 }
 
 .option-text {
   font-size: 16px;
   color: var(--color-text);
   transition: all 0.3s ease;
-  line-height: 1.5;
+  line-height: 1.6;
+  text-align: left;
+  width: 100%;
+  margin: 0;
+  padding: 0;
 }
 
 .form-navigation {

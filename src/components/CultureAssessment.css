@@ -416,6 +416,13 @@
   position: relative;
 }
 
+.maturity-option :first-child{
+  padding: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
 .maturity-option:hover {
   border-color: var(--color-primary);
   background: linear-gradient(135deg, rgba(249, 249, 255, 0.9) 0%, rgba(243, 244, 255, 0.9) 100%);
@@ -452,6 +459,18 @@
   font-size: 1rem;
   flex: 1;
   line-height: 1.5;
+}
+
+/* Center text only for first and second card */
+.maturity-option:first-child .option-header,
+.maturity-option:nth-child(2) .option-header {
+  justify-content: center;
+  padding-top: 8px;
+}
+
+.maturity-option:first-child .option-label,
+.maturity-option:nth-child(2) .option-label {
+  text-align: center;
 }
 
 .hover-tooltip {
