@@ -686,6 +686,97 @@ const CultureAssessment = ({ organizationData }) => {
         textAlign: 'center',
         lineHeight: 1.3,
       },
+      narrativeSectionPDF: {
+        marginBottom: 15,
+        padding: 12,
+        backgroundColor: '#f9fafb',
+        borderRadius: 6,
+        borderWidth: 1,
+        borderColor: '#9C4DF4',
+      },
+      narrativeTitlePDF: {
+        fontSize: 12,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 8,
+        paddingBottom: 6,
+        borderBottomWidth: 1,
+        borderBottomColor: '#e5e7eb',
+      },
+      narrativeSummaryPDF: {
+        fontSize: 10,
+        fontWeight: '600',
+        color: '#111827',
+        marginBottom: 8,
+        lineHeight: 1.4,
+      },
+      narrativeDetailPDF: {
+        marginBottom: 8,
+      },
+      narrativeLabelPDF: {
+        fontSize: 8,
+        fontWeight: 'bold',
+        color: '#6b7280',
+        marginBottom: 3,
+        textTransform: 'uppercase',
+      },
+      narrativeTextPDF: {
+        fontSize: 9,
+        color: '#374151',
+        lineHeight: 1.4,
+      },
+      narrativeActionPDF: {
+        fontSize: 9,
+        color: '#111827',
+        marginLeft: 8,
+        marginBottom: 3,
+        lineHeight: 1.4,
+      },
+      orientationNarrativePDF: {
+        marginBottom: 12,
+        padding: 10,
+        backgroundColor: '#f9fafb',
+        borderRadius: 6,
+        borderLeftWidth: 3,
+        borderLeftColor: '#3b82f6',
+      },
+      orientationTitlePDF: {
+        fontSize: 11,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 5,
+      },
+      orientationMeaningPDF: {
+        fontSize: 9,
+        color: '#374151',
+        marginBottom: 6,
+        lineHeight: 1.3,
+      },
+      contextModifierPDF: {
+        fontSize: 9,
+        color: '#111827',
+        marginLeft: 8,
+        marginBottom: 4,
+        padding: 6,
+        backgroundColor: '#fffbeb',
+        borderLeftWidth: 2,
+        borderLeftColor: '#f59e0b',
+        borderRadius: 4,
+        lineHeight: 1.4,
+      },
+      edgeCaseNotePDF: {
+        fontSize: 9,
+        fontWeight: '600',
+        color: '#dc2626',
+        marginLeft: 8,
+        marginBottom: 4,
+        padding: 6,
+        backgroundColor: '#fef2f2',
+        borderLeftWidth: 2,
+        borderLeftColor: '#ef4444',
+        borderRadius: 4,
+        lineHeight: 1.4,
+      },
       interpretationTableSection: {
         marginBottom: 15,
         backgroundColor: '#f9fafb',
@@ -944,6 +1035,135 @@ const CultureAssessment = ({ organizationData }) => {
             <Text style={styles.footerText}>© {new Date().getFullYear()} Enculture. All rights reserved.</Text>
           </View>
         </Page>
+
+        {/* Third Page - Comprehensive Narratives */}
+        {result.narratives && (
+          <Page size="A4" style={styles.page}>
+            <View style={styles.content}>
+              {/* Culture Health Narrative */}
+              <View style={styles.narrativeSectionPDF}>
+                <Text style={styles.narrativeTitlePDF}>Culture Health Analysis</Text>
+                <Text style={styles.narrativeSummaryPDF}>{result.narratives.chi.summary}</Text>
+                
+                <View style={styles.narrativeDetailPDF}>
+                  <Text style={styles.narrativeLabelPDF}>Why It Matters:</Text>
+                  <Text style={styles.narrativeTextPDF}>{result.narratives.chi.why_it_matters}</Text>
+                </View>
+                
+                <View style={styles.narrativeDetailPDF}>
+                  <Text style={styles.narrativeLabelPDF}>Leadership Note:</Text>
+                  <Text style={styles.narrativeTextPDF}>{result.narratives.chi.leadership_note}</Text>
+                </View>
+                
+                <View style={styles.narrativeDetailPDF}>
+                  <Text style={styles.narrativeLabelPDF}>90-Day Actions:</Text>
+                  {result.narratives.chi.selectedActions.map((action, idx) => (
+                    <Text key={idx} style={styles.narrativeActionPDF}>• {action}</Text>
+                  ))}
+                </View>
+              </View>
+
+              {/* Toxicity Narrative */}
+              <View style={[styles.narrativeSectionPDF, { backgroundColor: '#fef2f2' }]}>
+                <Text style={[styles.narrativeTitlePDF, { color: '#dc2626' }]}>Toxicity Analysis</Text>
+                <Text style={styles.narrativeSummaryPDF}>{result.narratives.cti.summary}</Text>
+                
+                <View style={styles.narrativeDetailPDF}>
+                  <Text style={styles.narrativeLabelPDF}>Risk Watch:</Text>
+                  <Text style={styles.narrativeTextPDF}>{result.narratives.cti.risk_watch}</Text>
+                </View>
+                
+                <View style={styles.narrativeDetailPDF}>
+                  <Text style={styles.narrativeLabelPDF}>90-Day Actions:</Text>
+                  {result.narratives.cti.selectedActions.map((action, idx) => (
+                    <Text key={idx} style={styles.narrativeActionPDF}>• {action}</Text>
+                  ))}
+                </View>
+              </View>
+            </View>
+
+            {/* Footer for third page */}
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Generated by Culture Health Check Assessment</Text>
+              <Text style={styles.footerText}>© {new Date().getFullYear()} Enculture. All rights reserved.</Text>
+            </View>
+          </Page>
+        )}
+
+        {/* Fourth Page - Orientation Narratives */}
+        {result.narratives && (
+          <Page size="A4" style={styles.page}>
+            <View style={styles.content}>
+              {/* Strengths */}
+              <Text style={[styles.sectionTitle, { marginBottom: 10 }]}>Your Cultural Strengths</Text>
+              {result.narratives.orientations.strengths.map((orient, idx) => (
+                <View key={idx} style={styles.orientationNarrativePDF}>
+                  <Text style={styles.orientationTitlePDF}>{orient.name}</Text>
+                  <Text style={styles.orientationMeaningPDF}>{orient.meaning}</Text>
+                  
+                  <View style={{ marginTop: 6 }}>
+                    <Text style={styles.narrativeLabelPDF}>Signals:</Text>
+                    <Text style={styles.narrativeTextPDF}>{orient.signals.join(', ')}</Text>
+                  </View>
+                  
+                  <View style={{ marginTop: 6 }}>
+                    <Text style={styles.narrativeLabelPDF}>Actions to Sustain:</Text>
+                    {orient.selectedActions.map((action, aidx) => (
+                      <Text key={aidx} style={styles.narrativeActionPDF}>• {action}</Text>
+                    ))}
+                  </View>
+                </View>
+              ))}
+
+              {/* Focus Areas */}
+              <Text style={[styles.sectionTitle, { marginTop: 15, marginBottom: 10 }]}>Focus Areas for Improvement</Text>
+              {result.narratives.orientations.focus.map((orient, idx) => (
+                <View key={idx} style={[styles.orientationNarrativePDF, { backgroundColor: '#fffbeb' }]}>
+                  <Text style={styles.orientationTitlePDF}>{orient.name}</Text>
+                  <Text style={styles.orientationMeaningPDF}>{orient.meaning}</Text>
+                  
+                  <View style={{ marginTop: 6 }}>
+                    <Text style={styles.narrativeLabelPDF}>Signals:</Text>
+                    <Text style={styles.narrativeTextPDF}>{orient.signals.join(', ')}</Text>
+                  </View>
+                  
+                  <View style={{ marginTop: 6 }}>
+                    <Text style={styles.narrativeLabelPDF}>Actions to Improve:</Text>
+                    {orient.selectedActions.map((action, aidx) => (
+                      <Text key={aidx} style={styles.narrativeActionPDF}>• {action}</Text>
+                    ))}
+                  </View>
+                </View>
+              ))}
+
+              {/* Context Modifiers */}
+              {result.narratives.contextModifiers && result.narratives.contextModifiers.length > 0 && (
+                <View style={{ marginTop: 15 }}>
+                  <Text style={[styles.sectionTitle, { marginBottom: 8 }]}>Context-Specific Guidance</Text>
+                  {result.narratives.contextModifiers.map((modifier, idx) => (
+                    <Text key={idx} style={styles.contextModifierPDF}>• {modifier}</Text>
+                  ))}
+                </View>
+              )}
+
+              {/* Edge Case Notes */}
+              {result.narratives.edgeCaseNotes && result.narratives.edgeCaseNotes.length > 0 && (
+                <View style={{ marginTop: 15 }}>
+                  <Text style={[styles.sectionTitle, { marginBottom: 8, color: '#dc2626' }]}>Important Notes</Text>
+                  {result.narratives.edgeCaseNotes.map((note, idx) => (
+                    <Text key={idx} style={styles.edgeCaseNotePDF}>⚠ {note}</Text>
+                  ))}
+                </View>
+              )}
+            </View>
+
+            {/* Footer for fourth page */}
+            <View style={styles.footer}>
+              <Text style={styles.footerText}>Generated by Culture Health Check Assessment</Text>
+              <Text style={styles.footerText}>© {new Date().getFullYear()} Enculture. All rights reserved.</Text>
+            </View>
+          </Page>
+        )}
       </Document>
     );
   };
