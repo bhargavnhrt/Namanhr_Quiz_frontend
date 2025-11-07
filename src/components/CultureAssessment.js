@@ -1116,11 +1116,140 @@ const CultureAssessment = ({ organizationData }) => {
             </div>
           </div>
 
-          {/* Interpretation */}
-          <div className="interpretation-card">
-            <h3 className="section-title">What This Means</h3>
-            <p className="interpretation-text-modern">{interpretation}</p>
-          </div>
+          {/* Comprehensive Narratives Section */}
+          {result.narratives && (
+            <div className="comprehensive-narratives">
+              {/* Culture Health Narrative */}
+              <div className="narrative-section chi-narrative">
+                <h3 className="narrative-title">Culture Health Analysis</h3>
+                <div className="narrative-content">
+                  <p className="narrative-summary">{result.narratives.chi.summary}</p>
+                  <div className="narrative-detail">
+                    <strong>Why It Matters:</strong>
+                    <p>{result.narratives.chi.why_it_matters}</p>
+                  </div>
+                  <div className="narrative-detail">
+                    <strong>Leadership Note:</strong>
+                    <p>{result.narratives.chi.leadership_note}</p>
+                  </div>
+                  <div className="narrative-actions">
+                    <strong>90-Day Actions:</strong>
+                    <ul>
+                      {result.narratives.chi.selectedActions.map((action, idx) => (
+                        <li key={idx}>{action}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Culture Toxicity Narrative */}
+              <div className="narrative-section cti-narrative">
+                <h3 className="narrative-title">Toxicity Analysis</h3>
+                <div className="narrative-content">
+                  <p className="narrative-summary">{result.narratives.cti.summary}</p>
+                  <div className="narrative-detail">
+                    <strong>Risk Watch:</strong>
+                    <p>{result.narratives.cti.risk_watch}</p>
+                  </div>
+                  <div className="narrative-actions">
+                    <strong>90-Day Actions:</strong>
+                    <ul>
+                      {result.narratives.cti.selectedActions.map((action, idx) => (
+                        <li key={idx}>{action}</li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              {/* Orientation Strengths */}
+              <div className="narrative-section orientations-narrative">
+                <h3 className="narrative-title">Your Cultural Strengths</h3>
+                {result.narratives.orientations.strengths.map((orient, idx) => (
+                  <div key={idx} className="orientation-narrative-card strength-narrative">
+                    <h4 className="orientation-narrative-title">{orient.name}</h4>
+                    <p className="orientation-meaning">{orient.meaning}</p>
+                    <div className="orientation-signals">
+                      <strong>Signals:</strong>
+                      <ul>
+                        {orient.signals.map((signal, sidx) => (
+                          <li key={sidx}>{signal}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="orientation-actions">
+                      <strong>Actions to Sustain:</strong>
+                      <ul>
+                        {orient.selectedActions.map((action, aidx) => (
+                          <li key={aidx}>{action}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Orientation Focus Areas */}
+              <div className="narrative-section orientations-narrative">
+                <h3 className="narrative-title">Focus Areas for Improvement</h3>
+                {result.narratives.orientations.focus.map((orient, idx) => (
+                  <div key={idx} className="orientation-narrative-card focus-narrative">
+                    <h4 className="orientation-narrative-title">{orient.name}</h4>
+                    <p className="orientation-meaning">{orient.meaning}</p>
+                    <div className="orientation-signals">
+                      <strong>Signals:</strong>
+                      <ul>
+                        {orient.signals.map((signal, sidx) => (
+                          <li key={sidx}>{signal}</li>
+                        ))}
+                      </ul>
+                    </div>
+                    <div className="orientation-actions">
+                      <strong>Actions to Improve:</strong>
+                      <ul>
+                        {orient.selectedActions.map((action, aidx) => (
+                          <li key={aidx}>{action}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Context Modifiers */}
+              {result.narratives.contextModifiers && result.narratives.contextModifiers.length > 0 && (
+                <div className="narrative-section context-narrative">
+                  <h3 className="narrative-title">Context-Specific Guidance</h3>
+                  <ul className="context-list">
+                    {result.narratives.contextModifiers.map((modifier, idx) => (
+                      <li key={idx}>{modifier}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+
+              {/* Edge Case Notes */}
+              {result.narratives.edgeCaseNotes && result.narratives.edgeCaseNotes.length > 0 && (
+                <div className="narrative-section edge-case-narrative">
+                  <h3 className="narrative-title">Important Notes</h3>
+                  <ul className="edge-case-list">
+                    {result.narratives.edgeCaseNotes.map((note, idx) => (
+                      <li key={idx}>{note}</li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Fallback Interpretation (if narratives not available) */}
+          {!result.narratives && (
+            <div className="interpretation-card">
+              <h3 className="section-title">What This Means</h3>
+              <p className="interpretation-text-modern">{interpretation}</p>
+            </div>
+          )}
 
           {/* Radar Chart */}
           <div className="radar-section-modern">
