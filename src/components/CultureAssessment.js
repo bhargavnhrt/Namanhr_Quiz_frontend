@@ -545,6 +545,208 @@ const CultureAssessment = ({ organizationData }) => {
         maxWidth: 150,
         height: 'auto',
       },
+      toxicitySection: {
+        marginBottom: 15,
+        backgroundColor: '#fef2f2',
+        borderRadius: 6,
+        borderWidth: 1,
+        borderColor: '#fecaca',
+        padding: 12,
+      },
+      toxicityTitle: {
+        fontSize: 12,
+        fontWeight: 'bold',
+        color: '#dc2626',
+        marginBottom: 8,
+        paddingBottom: 6,
+        borderBottomWidth: 1,
+        borderBottomColor: '#fecaca',
+      },
+      toxicityDescription: {
+        fontSize: 8,
+        color: '#6b7280',
+        marginBottom: 10,
+        lineHeight: 1.4,
+      },
+      toxicityIndexCard: {
+        backgroundColor: '#ffffff',
+        borderRadius: 6,
+        padding: 12,
+        marginBottom: 10,
+        alignItems: 'center',
+        borderWidth: 1,
+        borderColor: '#fecaca',
+      },
+      toxicityIndexLabel: {
+        fontSize: 10,
+        fontWeight: '600',
+        color: '#111827',
+        marginBottom: 6,
+      },
+      toxicityIndexValue: {
+        fontSize: 28,
+        fontWeight: 'bold',
+        color: '#dc2626',
+        marginBottom: 4,
+      },
+      toxicityIndexSubtitle: {
+        fontSize: 8,
+        color: '#6b7280',
+      },
+      toxicityRow: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        paddingVertical: 6,
+        borderBottomWidth: 1,
+        borderBottomColor: '#fef2f2',
+      },
+      toxicityLabel: {
+        fontSize: 10,
+        color: '#111827',
+        fontWeight: '500',
+        flex: 1,
+      },
+      toxicityValue: {
+        fontSize: 10,
+        color: '#dc2626',
+        fontWeight: 'bold',
+        width: 35,
+        textAlign: 'right',
+      },
+      dualIndexSection: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        gap: 12,
+        marginBottom: 18,
+      },
+      indexCard: {
+        flex: 1,
+        backgroundColor: '#f9fafb',
+        borderRadius: 8,
+        padding: 16,
+        alignItems: 'center',
+        borderWidth: 2,
+      },
+      healthIndexCard: {
+        borderColor: '#9C4DF4',
+      },
+      toxicityIndexCardPDF: {
+        borderColor: '#dc2626',
+        backgroundColor: '#fef2f2',
+      },
+      indexCardTitle: {
+        fontSize: 11,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 12,
+        textAlign: 'center',
+      },
+      indexCircle: {
+        width: 70,
+        height: 70,
+        borderRadius: 35,
+        justifyContent: 'center',
+        alignItems: 'center',
+        marginBottom: 10,
+        borderWidth: 3,
+        borderColor: '#ffffff',
+      },
+      healthIndexCircle: {
+        backgroundColor: '#9C4DF4',
+      },
+      toxicityIndexCircle: {
+        backgroundColor: '#dc2626',
+      },
+      indexValue: {
+        fontSize: 22,
+        fontWeight: 'bold',
+        color: '#ffffff',
+      },
+      indexSmallLabel: {
+        fontSize: 10,
+        fontWeight: '600',
+        color: '#ffffff',
+      },
+      indexStatus: {
+        fontSize: 10,
+        fontWeight: 'bold',
+        marginBottom: 4,
+        textAlign: 'center',
+      },
+      healthStatus: {
+        color: '#9C4DF4',
+      },
+      toxicityStatus: {
+        color: '#dc2626',
+      },
+      indexDescription: {
+        fontSize: 8,
+        color: '#6b7280',
+        textAlign: 'center',
+        lineHeight: 1.3,
+      },
+      interpretationTableSection: {
+        marginBottom: 15,
+        backgroundColor: '#f9fafb',
+        borderRadius: 8,
+        padding: 12,
+        borderWidth: 2,
+      },
+      healthInterpretationTable: {
+        borderColor: '#9C4DF4',
+      },
+      toxicityInterpretationTable: {
+        borderColor: '#dc2626',
+        backgroundColor: '#fef2f2',
+      },
+      interpretationTableTitle: {
+        fontSize: 11,
+        fontWeight: 'bold',
+        color: '#111827',
+        marginBottom: 10,
+        paddingBottom: 6,
+        borderBottomWidth: 1,
+        borderBottomColor: '#e5e7eb',
+      },
+      interpretationTableHeader: {
+        flexDirection: 'row',
+        justifyContent: 'space-between',
+        alignItems: 'center',
+        marginBottom: 10,
+        paddingBottom: 8,
+        borderBottomWidth: 1,
+        borderBottomColor: 'rgba(0, 0, 0, 0.1)',
+      },
+      interpretationRange: {
+        fontSize: 9,
+        fontWeight: '600',
+        color: '#6b7280',
+        backgroundColor: 'rgba(0, 0, 0, 0.05)',
+        padding: 3,
+        paddingHorizontal: 8,
+        borderRadius: 4,
+      },
+      interpretationCategory: {
+        fontSize: 10,
+        fontWeight: 'bold',
+      },
+      interpretationRow: {
+        marginBottom: 8,
+      },
+      interpretationLabel: {
+        fontSize: 8,
+        fontWeight: '600',
+        color: '#374151',
+        marginBottom: 3,
+        textTransform: 'uppercase',
+        letterSpacing: 0.3,
+      },
+      interpretationText: {
+        fontSize: 9,
+        color: '#111827',
+        lineHeight: 1.4,
+      },
     });
 
     return (
@@ -566,15 +768,77 @@ const CultureAssessment = ({ organizationData }) => {
 
           {/* Content Section */}
           <View style={styles.content}>
-            {/* Score Card */}
-            <View style={styles.scoreSection}>
-              <View style={styles.scoreCircle}>
-                <Text style={styles.scoreText}>{Math.round(result.cultureIndex)}</Text>
+            {/* Dual Index Cards - Health and Toxicity Side by Side */}
+            <View style={styles.dualIndexSection}>
+              {/* Culture Health Index Card */}
+              <View style={[styles.indexCard, styles.healthIndexCard]}>
+                <Text style={styles.indexCardTitle}>Culture Health Index</Text>
+                <View style={[styles.indexCircle, styles.healthIndexCircle]}>
+                  <Text style={styles.indexValue}>{Math.round(result.cultureIndex)}</Text>
+                  <Text style={styles.indexSmallLabel}>%</Text>
+                </View>
+                <Text style={[styles.indexStatus, styles.healthStatus]}>{cultureHealth.label}</Text>
+                <Text style={styles.indexDescription}>{cultureHealth.interpretation}</Text>
               </View>
-              <Text style={styles.scoreIndexText}>Your culture score index is {Math.round(result.cultureIndex)}%</Text>
-              <Text style={styles.healthLabel}>Assessment output for your organization is {cultureHealth.label}</Text>
-              <Text style={styles.healthInterpretation}>{cultureHealth.interpretation}</Text>
+
+              {/* Culture Toxicity Index Card */}
+              {result.toxicityData && (
+                <View style={[styles.indexCard, styles.toxicityIndexCardPDF]}>
+                  <Text style={styles.indexCardTitle}>Culture Toxicity Index</Text>
+                  <View style={[styles.indexCircle, styles.toxicityIndexCircle]}>
+                    <Text style={styles.indexValue}>{Math.round(result.toxicityData.cultureToxicityIndex * 10)}</Text>
+                    <Text style={styles.indexSmallLabel}>%</Text>
+                  </View>
+                  <Text style={[styles.indexStatus, styles.toxicityStatus]}>
+                    {result.toxicityData.cultureToxicityIndex <= 3 ? 'Low Toxicity' : 
+                     result.toxicityData.cultureToxicityIndex <= 6 ? 'Moderate Toxicity' : 
+                     'High Toxicity'}
+                  </Text>
+                  <Text style={styles.indexDescription}>Lower toxicity indicates healthier culture</Text>
+                </View>
+              )}
             </View>
+
+            {/* Interpretation Tables */}
+            {result.cultureHealthDetails && (
+              <View style={[styles.interpretationTableSection, styles.healthInterpretationTable]}>
+                <Text style={styles.interpretationTableTitle}>Culture Health Index (CHI) Interpretation</Text>
+                <View style={styles.interpretationTableHeader}>
+                  <Text style={styles.interpretationRange}>{result.cultureHealthDetails.range}</Text>
+                  <Text style={[styles.interpretationCategory, { color: result.cultureHealthDetails.color }]}>
+                    {result.cultureHealthDetails.category}
+                  </Text>
+                </View>
+                <View style={styles.interpretationRow}>
+                  <Text style={styles.interpretationLabel}>Meaning:</Text>
+                  <Text style={styles.interpretationText}>{result.cultureHealthDetails.meaning}</Text>
+                </View>
+                <View style={styles.interpretationRow}>
+                  <Text style={styles.interpretationLabel}>Focus:</Text>
+                  <Text style={styles.interpretationText}>{result.cultureHealthDetails.focus}</Text>
+                </View>
+              </View>
+            )}
+
+            {result.toxicityData?.toxicityDetails && (
+              <View style={[styles.interpretationTableSection, styles.toxicityInterpretationTable]}>
+                <Text style={styles.interpretationTableTitle}>Culture Toxicity Index (CTI) Interpretation</Text>
+                <View style={styles.interpretationTableHeader}>
+                  <Text style={styles.interpretationRange}>{result.toxicityData.toxicityDetails.range}</Text>
+                  <Text style={[styles.interpretationCategory, { color: result.toxicityData.toxicityDetails.color }]}>
+                    {result.toxicityData.toxicityDetails.category}
+                  </Text>
+                </View>
+                <View style={styles.interpretationRow}>
+                  <Text style={styles.interpretationLabel}>Meaning:</Text>
+                  <Text style={styles.interpretationText}>{result.toxicityData.toxicityDetails.meaning}</Text>
+                </View>
+                <View style={styles.interpretationRow}>
+                  <Text style={styles.interpretationLabel}>Focus:</Text>
+                  <Text style={styles.interpretationText}>{result.toxicityData.toxicityDetails.focus}</Text>
+                </View>
+              </View>
+            )}
 
             {/* Insights Cards */}
             <View style={styles.insightsSection}>
@@ -638,6 +902,36 @@ const CultureAssessment = ({ organizationData }) => {
                         <Image src={chartImages.gauges[orientation]} style={styles.gaugeImage} />
                       </View>
                     )
+                  ))}
+                </View>
+              </View>
+            )}
+
+            {/* Toxicity Analysis */}
+            {result.toxicityData && (
+              <View style={styles.toxicitySection}>
+                <Text style={styles.toxicityTitle}>Culture Toxicity Analysis</Text>
+                <Text style={styles.toxicityDescription}>
+                  Toxicity measures the gap between ideal (10) and actual ratings. Lower toxicity indicates healthier culture.
+                </Text>
+                
+                {/* Culture Toxicity Index */}
+                <View style={styles.toxicityIndexCard}>
+                  <Text style={styles.toxicityIndexLabel}>Culture Toxicity Index</Text>
+                  <Text style={styles.toxicityIndexValue}>
+                    {Math.round(result.toxicityData.cultureToxicityIndex * 10)}%
+                  </Text>
+                  <Text style={styles.toxicityIndexSubtitle}>Lower is healthier</Text>
+                </View>
+
+                {/* Orientation Toxicity Scores */}
+                <View style={{ marginTop: 10 }}>
+                  <Text style={[styles.sectionTitle, { marginBottom: 6 }]}>Toxicity by Orientation</Text>
+                  {Object.entries(result.toxicityData.orientationToxicities).map(([orientation, toxicity]) => (
+                    <View key={orientation} style={styles.toxicityRow}>
+                      <Text style={styles.toxicityLabel}>{formatOrientationName(orientation)}</Text>
+                      <Text style={styles.toxicityValue}>{Math.round(toxicity * 10)}%</Text>
+                    </View>
                   ))}
                 </View>
               </View>
@@ -710,19 +1004,96 @@ const CultureAssessment = ({ organizationData }) => {
             </PDFDownloadLink>
           </div>
 
-          {/* Main Score Card */}
-          <div className="score-card">
-            <div className="score-circle-modern" style={{ 
-              background: `linear-gradient(135deg, ${cultureHealth.color}, ${cultureHealth.color}dd)`,
-              boxShadow: `0 8px 32px ${cultureHealth.color}40`
-            }}>
-              <span className="score-value-modern">{Math.round(result.cultureIndex)}<span className="score-label-modern">%</span></span>
+          {/* Dual Index Cards - Health and Toxicity Side by Side */}
+          <div className="dual-index-container">
+            {/* Culture Health Index Card */}
+            <div className="index-card health-index-card">
+              <div className="index-card-header">
+                <h3 className="index-card-title">Culture Health Index (CHI)</h3>
+              </div>
+              <div className="index-circle-modern health-circle" style={{ 
+                background: `linear-gradient(135deg, ${cultureHealth.color}, ${cultureHealth.color}dd)`,
+                boxShadow: `0 8px 32px ${cultureHealth.color}40`
+              }}>
+                <span className="index-value-modern">{Math.round(result.cultureIndex)}<span className="index-label-modern">%</span></span>
+              </div>
+              <div className="index-card-content">
+                {result.cultureHealthDetails ? (
+                  <>
+                    <div className="index-category-header">
+                      <span className="index-range-badge">{result.cultureHealthDetails.range}</span>
+                      <p className="index-category" style={{ color: result.cultureHealthDetails.color }}>
+                        <strong>{result.cultureHealthDetails.category}</strong>
+                      </p>
+                    </div>
+                    <div className="index-details">
+                      <div className="index-detail-row">
+                        <span className="detail-label">Meaning:</span>
+                        <p className="detail-text">{result.cultureHealthDetails.meaning}</p>
+                      </div>
+                      <div className="index-detail-row">
+                        <span className="detail-label">Focus:</span>
+                        <p className="detail-text">{result.cultureHealthDetails.focus}</p>
+                      </div>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p className="index-description" style={{ color: cultureHealth.color }}>
+                      <strong>{cultureHealth.label}</strong>
+                    </p>
+                    <p className="index-interpretation">{cultureHealth.interpretation}</p>
+                  </>
+                )}
+              </div>
             </div>
-            <div className="culture-health-modern" style={{ color: cultureHealth.color }}>
-              <p className="score-index-text">Your culture score index is {Math.round(result.cultureIndex)}%</p>
-              <h2 className="health-label">Assessment output for your organization is {cultureHealth.label}</h2>
-              <p className="health-interpretation">{cultureHealth.interpretation}</p>
-            </div>
+
+            {/* Culture Toxicity Index Card */}
+            {result.toxicityData && (
+              <div className="index-card toxicity-index-card">
+                <div className="index-card-header">
+                  <h3 className="index-card-title">Culture Toxicity Index (CTI)</h3>
+                </div>
+                <div className="index-circle-modern toxicity-circle">
+                  <span className="index-value-modern">{Math.round(result.toxicityData.cultureToxicityIndex * 10)}<span className="index-label-modern">%</span></span>
+                </div>
+                <div className="index-card-content">
+                  {result.toxicityData.toxicityDetails ? (
+                    <>
+                      <div className="index-category-header">
+                        <span className="index-range-badge">{result.toxicityData.toxicityDetails.range}</span>
+                        <p className="index-category" style={{ color: result.toxicityData.toxicityDetails.color }}>
+                          <strong>{result.toxicityData.toxicityDetails.category}</strong>
+                        </p>
+                      </div>
+                      <div className="index-details">
+                        <div className="index-detail-row">
+                          <span className="detail-label">Meaning:</span>
+                          <p className="detail-text">{result.toxicityData.toxicityDetails.meaning}</p>
+                        </div>
+                        <div className="index-detail-row">
+                          <span className="detail-label">Focus:</span>
+                          <p className="detail-text">{result.toxicityData.toxicityDetails.focus}</p>
+                        </div>
+                      </div>
+                    </>
+                  ) : (
+                    <>
+                      <p className="index-description" style={{ color: '#dc2626' }}>
+                        <strong>
+                          {result.toxicityData.cultureToxicityIndex <= 3 ? 'Low Toxicity' : 
+                           result.toxicityData.cultureToxicityIndex <= 6 ? 'Moderate Toxicity' : 
+                           'High Toxicity'}
+                        </strong>
+                      </p>
+                      <p className="index-interpretation">
+                        Toxicity measures the gap between ideal and actual ratings. Lower toxicity indicates healthier culture.
+                      </p>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
           </div>
 
           {/* Key Insights */}
@@ -844,6 +1215,38 @@ const CultureAssessment = ({ organizationData }) => {
               })}
             </div>
           </div>
+
+          {/* Orientation Toxicity Breakdown */}
+          {result.toxicityData && (
+            <div className="orientations-section toxicity-orientations-section">
+              <h3 className="section-title">Toxicity Breakdown by Orientation</h3>
+              <p className="toxicity-description">
+                Lower toxicity scores indicate healthier aspects of your culture.
+              </p>
+              <div className="toxicity-orientations-grid">
+                {Object.entries(result.toxicityData.orientationToxicities).map(([orientation, toxicity]) => {
+                  const toxicityPercentage = toxicity * 10;
+                  return (
+                    <div key={orientation} className="toxicity-orientation-card">
+                      <div className="toxicity-orientation-header">
+                        <h4 className="toxicity-orientation-name">{formatOrientationName(orientation)}</h4>
+                        <span className="toxicity-orientation-score">{Math.round(toxicityPercentage)}%</span>
+                      </div>
+                      <div className="toxicity-bar-container">
+                        <div 
+                          className="toxicity-bar-fill" 
+                          style={{ 
+                            width: `${toxicityPercentage}%`,
+                            backgroundColor: toxicity > 6 ? '#ef4444' : toxicity > 3 ? '#f59e0b' : '#10b981'
+                          }}
+                        ></div>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     );
