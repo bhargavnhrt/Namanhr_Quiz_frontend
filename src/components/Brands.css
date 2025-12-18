@@ -78,7 +78,7 @@
 
 .brand-item:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 24px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 8px 24px rgba(39, 39, 39, 0.15);
   border-color: var(--color-primary);
 }
 

@@ -40,7 +40,7 @@ const Admin = () => {
       case 'Needs Attention': return '#FF6B6B';
       case 'Developing': return '#FFA726';
       case 'Strong': return '#4CAF50';
-      default: return '#9C4DF4';
+      default: return '#272727';
     }
   };
 

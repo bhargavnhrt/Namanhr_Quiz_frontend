@@ -1,7 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import './Header.css';
-import logoImage from '../Assets/Logo.png';
+import logoImage from '../Assets/namanhr.svg';
 
 const Header = () => {
   return (

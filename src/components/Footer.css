@@ -1,7 +1,8 @@
 .footer {
   background: var(--color-text);
   color: white;
-  padding: 60px 0 20px;
+  padding: 16px 0;
+  text-align: center;
 }
 
 .footer-content {
@@ -29,7 +30,7 @@
 .footer-brand h3 {
   font-size: 22px;
   font-weight: 700;
-  color: var(--color-primary);
+  color: var(--color-accent);
   margin: 0 0 8px 0;
   line-height: 1.2;
 }
@@ -72,7 +73,7 @@
 }
 
 .footer-section a:hover {
-  color: var(--color-primary);
+  color: var(--color-accent);
 }
 
 .footer-bottom {
@@ -101,7 +102,7 @@
 
 @media (max-width: 768px) {
   .footer {
-    padding: 40px 0 20px;
+    padding: 12px 0;
   }
   
   .footer-links {

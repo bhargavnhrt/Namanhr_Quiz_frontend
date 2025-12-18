@@ -25,13 +25,13 @@
   padding: 24px;
   border-radius: 12px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(156, 77, 244, 0.1);
+  border: 1px solid rgba(39, 39, 39, 0.1);
   transition: all 0.3s ease;
 }
 
 .info-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 8px 30px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 8px 30px rgba(39, 39, 39, 0.15);
 }
 
 .info-icon {
@@ -57,7 +57,7 @@
   padding: 32px;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(156, 77, 244, 0.1);
+  border: 1px solid rgba(39, 39, 39, 0.1);
 }
 
 .form-group {
@@ -87,7 +87,7 @@
 .form-group textarea:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 0 0 3px rgba(156, 77, 244, 0.1);
+  box-shadow: 0 0 0 3px rgba(39, 39, 39, 0.1);
 }
 
 .form-group textarea {

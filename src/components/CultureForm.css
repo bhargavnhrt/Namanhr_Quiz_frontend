@@ -163,14 +163,14 @@
 .form-group select:focus {
   outline: none;
   border-color: var(--color-primary);
-  box-shadow: 0 4px 16px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 4px 16px rgba(39, 39, 39, 0.15);
   transform: translateY(-2px);
 }
 
 .form-group input:hover,
 .form-group select:hover {
   border-color: var(--color-secondary);
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.02), rgba(61, 156, 156, 0.02));
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.02), rgba(68, 68, 68, 0.02));
 }
 
 .form-group select {
@@ -223,9 +223,9 @@
 
 .option-label:hover {
   border-color: var(--color-primary);
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.05), rgba(61, 156, 156, 0.05));
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.05), rgba(68, 68, 68, 0.05));
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 4px 12px rgba(39, 39, 39, 0.15);
 }
 
 .option-label input[type="radio"] {
@@ -245,8 +245,8 @@
 
 .option-label:has(input[type="radio"]:checked) {
   border-color: var(--color-primary);
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.1), rgba(61, 156, 156, 0.1));
-  box-shadow: 0 4px 16px rgba(156, 77, 244, 0.2);
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.1), rgba(68, 68, 68, 0.1));
+  box-shadow: 0 4px 16px rgba(39, 39, 39, 0.2);
 }
 
 .option-label:has(input[type="radio"]:checked)::before {
@@ -277,8 +277,8 @@
   justify-content: space-between;
   align-items: center;
   padding: 24px 32px;
-  border-top: 1px solid rgba(156, 77, 244, 0.1);
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.02), rgba(61, 156, 156, 0.02));
+  border-top: 1px solid rgba(39, 39, 39, 0.1);
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.02), rgba(68, 68, 68, 0.02));
   border-radius: 0 0 16px 16px;
 }
 
@@ -292,7 +292,7 @@
   overflow: hidden;
   background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
   border: none;
-  box-shadow: 0 4px 16px rgba(156, 77, 244, 0.3);
+  box-shadow: 0 4px 16px rgba(39, 39, 39, 0.3);
   transition: all 0.3s ease;
 }
 
@@ -320,7 +320,7 @@
 
 .form-navigation .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px rgba(156, 77, 244, 0.4);
+  box-shadow: 0 8px 24px rgba(39, 39, 39, 0.4);
 }
 
 @keyframes glitter {
@@ -397,12 +397,12 @@
 
 .dropdown-trigger:hover {
   border-color: var(--color-secondary);
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.02), rgba(61, 156, 156, 0.02));
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.02), rgba(68, 68, 68, 0.02));
 }
 
 .dropdown-trigger.open {
   border-color: var(--color-primary);
-  box-shadow: 0 4px 16px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 4px 16px rgba(39, 39, 39, 0.15);
   transform: translateY(-2px);
 }
 
@@ -430,7 +430,7 @@
   border: 2px solid var(--color-primary);
   border-top: none;
   border-radius: 0 0 12px 12px;
-  box-shadow: 0 8px 24px rgba(156, 77, 244, 0.2);
+  box-shadow: 0 8px 24px rgba(39, 39, 39, 0.2);
   z-index: 1000;
   max-height: 200px;
   overflow-y: auto;
@@ -452,13 +452,13 @@
 }
 
 .dropdown-option:hover {
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.05), rgba(61, 156, 156, 0.05));
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.05), rgba(68, 68, 68, 0.05));
   color: var(--color-primary);
   font-weight: 500;
 }
 
 .dropdown-option.selected {
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.1), rgba(61, 156, 156, 0.1));
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.1), rgba(68, 68, 68, 0.1));
   color: var(--color-primary);
   font-weight: 600;
 }
@@ -531,7 +531,7 @@
   padding: 30px;
   background: white;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(156, 77, 244, 0.1);
+  box-shadow: 0 8px 32px rgba(39, 39, 39, 0.1);
   border: 2px solid #f0f0f0;
   transition: all 0.3s ease;
   min-width: 200px;
@@ -539,7 +539,7 @@
 
 .score-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 12px 40px rgba(39, 39, 39, 0.15);
 }
 
 .score-circle {
@@ -552,7 +552,7 @@
   justify-content: center;
   margin-bottom: 20px;
   position: relative;
-  background: linear-gradient(135deg, rgba(156, 77, 244, 0.05), rgba(61, 156, 156, 0.05));
+  background: linear-gradient(135deg, rgba(39, 39, 39, 0.05), rgba(68, 68, 68, 0.05));
 }
 
 .score-value {
@@ -579,7 +579,7 @@
   padding: 30px;
   background: white;
   border-radius: 20px;
-  box-shadow: 0 8px 32px rgba(156, 77, 244, 0.1);
+  box-shadow: 0 8px 32px rgba(39, 39, 39, 0.1);
   border: 2px solid;
   transition: all 0.3s ease;
   min-width: 300px;
@@ -588,7 +588,7 @@
 
 .health-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 12px 40px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 12px 40px rgba(39, 39, 39, 0.15);
 }
 
 .health-status {

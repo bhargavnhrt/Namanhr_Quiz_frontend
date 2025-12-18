@@ -70,7 +70,7 @@
 
 .benefit-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 12px 40px rgba(39, 39, 39, 0.15);
   background: white;
 }
 

@@ -16,9 +16,9 @@ function HomePage() {
       <Header />
       <main>
         <Hero />
-        <Brands />
+        {/* <Brands />
         <Features />
-        <WhyCultureMatters />
+        <WhyCultureMatters /> */}
       </main>
       <Footer />
     </>

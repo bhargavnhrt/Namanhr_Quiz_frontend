@@ -57,8 +57,8 @@ const Hero = () => {
             <div className="hero-card card-purple">
               <div className="card-icon">
                 <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <circle cx="32" cy="32" r="24" stroke="#9C4DF4" strokeWidth="3" fill="none"/>
-                  <path d="M24 32l8 8 16-16" stroke="#9C4DF4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+                  <circle cx="32" cy="32" r="24" stroke="#272727" strokeWidth="3" fill="none"/>
+                  <path d="M24 32l8 8 16-16" stroke="#272727" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
               <div className="hero-card-content">
@@ -98,9 +98,6 @@ const Hero = () => {
         {/* Organization Setup */}
         {showOrganizationSetup && (
           <div className="assessment-section">
-            <div className="assessment-header">
-              <button onClick={handleBackToHome} className="close-btn">×</button>
-            </div>
             <div className="assessment-content">
               <OrganizationSetup onComplete={handleOrganizationComplete} />
             </div>
@@ -110,9 +107,6 @@ const Hero = () => {
         {/* Culture Assessment */}
         {showAssessment && (
           <div className="assessment-section">
-            <div className="assessment-header">
-              <button onClick={handleBackToHome} className="close-btn">×</button>
-            </div>
             <div className="assessment-content">
               <CultureAssessment organizationData={organizationData} />
             </div>

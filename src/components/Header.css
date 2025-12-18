@@ -5,7 +5,7 @@
   right: 0;
   background: rgba(255, 255, 255, 0.8);
   backdrop-filter: blur(15px);
-  border-bottom: 1px solid rgba(156, 77, 244, 0.2);
+  border-bottom: 1px solid rgba(39, 39, 39, 0.1);
   z-index: 1000;
   transition: all 0.3s ease;
 }

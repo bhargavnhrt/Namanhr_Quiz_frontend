@@ -53,12 +53,12 @@
 }
 
 .nav-item:hover {
-  background: rgba(156, 77, 244, 0.05);
+  background: rgba(39, 39, 39, 0.05);
   color: var(--color-primary);
 }
 
 .nav-item.active {
-  background: rgba(156, 77, 244, 0.1);
+  background: rgba(39, 39, 39, 0.1);
   color: var(--color-primary);
   font-weight: 600;
   border-left: 3px solid var(--color-primary);
@@ -147,7 +147,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(156, 77, 244, 0.1);
+  background: rgba(39, 39, 39, 0.1);
   border-radius: 12px;
 }
 

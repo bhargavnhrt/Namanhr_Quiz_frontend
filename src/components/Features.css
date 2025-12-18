@@ -47,7 +47,7 @@
   padding: 32px;
   border-radius: 16px;
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border: 1px solid rgba(156, 77, 244, 0.1);
+  border: 1px solid rgba(39, 39, 39, 0.1);
   transition: all 0.3s ease;
   position: relative;
   overflow: hidden;
@@ -71,7 +71,7 @@
 
 .feature-card:hover {
   transform: translateY(-8px);
-  box-shadow: 0 12px 40px rgba(156, 77, 244, 0.15);
+  box-shadow: 0 12px 40px rgba(39, 39, 39, 0.15);
 }
 
 .feature-icon {

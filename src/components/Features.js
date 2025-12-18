@@ -6,7 +6,7 @@ const Features = () => {
     {
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="12" width="48" height="40" rx="4" stroke="#9C4DF4" strokeWidth="3" fill="none"/>
+          <rect x="8" y="12" width="48" height="40" rx="4" stroke="#272727" strokeWidth="3" fill="none"/>
           <path d="M16 24h32M16 32h24M16 40h16" stroke="#3D9C9C" strokeWidth="2" strokeLinecap="round"/>
         </svg>
       ),
@@ -16,9 +16,9 @@ const Features = () => {
     {
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="32" cy="32" r="24" stroke="#9C4DF4" strokeWidth="3" fill="none"/>
+          <circle cx="32" cy="32" r="24" stroke="#272727" strokeWidth="3" fill="none"/>
           <path d="M20 32h24M32 20v24" stroke="#3D9C9C" strokeWidth="2" strokeLinecap="round"/>
-          <circle cx="32" cy="32" r="4" fill="#9C4DF4"/>
+          <circle cx="32" cy="32" r="4" fill="#272727"/>
         </svg>
       ),
       title: 'Deep Analysis',
@@ -27,7 +27,7 @@ const Features = () => {
     {
       icon: (
         <svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M8 48L32 16l24 32" stroke="#9C4DF4" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
+          <path d="M8 48L32 16l24 32" stroke="#272727" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"/>
           <path d="M16 40L32 24l16 16" stroke="#3D9C9C" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
       ),
